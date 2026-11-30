@@ -1,6 +1,8 @@
 # Cerco virtual para ganado: simulación del sistema de control
 
 Trabajo Final Integrador de **Teoría de Control** (UTN FRBA, comisión K-4572, prof. Omar Civale).
+Integrantes: Medici Dante (213.878-5) y Escobar Karlene (203.589-3)
+
 
 Este repositorio tiene el programa que simula y verifica en tiempo real el sistema de control de lazo cerrado de un collar de cerco virtual para ganado. También tiene el programa con los cálculos del informe (funciones de transferencia, respuesta, error y estabilidad).
 
