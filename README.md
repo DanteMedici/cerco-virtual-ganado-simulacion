@@ -91,8 +91,6 @@ El tablero es *responsive*: al abrirse ocupa casi toda la pantalla, y si se agra
 | `escenario_tp.py` | Escenario del informe con capturas por evento |
 | `pruebas.py` | Pruebas automáticas de la simulación |
 | `analisis_control.py` | Cálculos del informe |
-| `diagrama_bloques.py` | Diagrama de bloques |
-| `resultados_analisis.txt` | Salida de `analisis_control.py` |
 | `figuras/` | Gráficos y registro completo del tablero |
 | `requirements.txt` | Bibliotecas necesarias |
 
