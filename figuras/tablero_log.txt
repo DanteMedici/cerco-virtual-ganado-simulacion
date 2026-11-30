@@ -1,0 +1,450 @@
+t=   0.1 s | θi= 75.0 m | θo= 70.00 m | f= 71.33 m | e=  3.67 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=   1.1 s | θi= 75.0 m | θo= 70.04 m | f= 71.02 m | e=  3.98 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=   2.1 s | θi= 75.0 m | θo= 70.14 m | f= 70.95 m | e=  4.05 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=   3.0 s | θi= 75.0 m | θo= 70.28 m | f= 71.88 m | e=  3.12 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=   4.0 s | θi= 75.0 m | θo= 70.42 m | f= 71.59 m | e=  3.41 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=   5.0 s | θi= 75.0 m | θo= 70.56 m | f= 70.76 m | e=  4.24 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=   6.0 s | θi= 75.0 m | θo= 70.71 m | f= 70.41 m | e=  4.59 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=   7.0 s | θi= 75.0 m | θo= 70.88 m | f= 70.42 m | e=  4.58 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=   8.0 s | θi= 75.0 m | θo= 71.05 m | f= 70.26 m | e=  4.74 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=   9.0 s | θi= 75.0 m | θo= 71.19 m | f= 70.49 m | e=  4.51 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  10.1 s | θi= 75.0 m | θo= 71.32 m | f= 70.90 m | e=  4.10 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  11.1 s | θi= 75.0 m | θo= 71.46 m | f= 71.88 m | e=  3.12 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  12.1 s | θi= 75.0 m | θo= 71.59 m | f= 71.42 m | e=  3.58 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  13.1 s | θi= 75.0 m | θo= 71.68 m | f= 70.84 m | e=  4.16 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  14.1 s | θi= 75.0 m | θo= 71.77 m | f= 70.73 m | e=  4.27 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  15.1 s | θi= 75.0 m | θo= 71.84 m | f= 71.14 m | e=  3.86 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  16.1 s | θi= 75.0 m | θo= 71.89 m | f= 72.18 m | e=  2.82 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  17.1 s | θi= 75.0 m | θo= 71.93 m | f= 72.67 m | e=  2.33 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  18.1 s | θi= 75.0 m | θo= 71.96 m | f= 71.55 m | e=  3.45 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  19.1 s | θi= 75.0 m | θo= 71.98 m | f= 72.32 m | e=  2.68 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  20.1 s | θi= 75.0 m | θo= 71.99 m | f= 72.67 m | e=  2.33 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  21.1 s | θi= 75.0 m | θo= 72.00 m | f= 72.71 m | e=  2.29 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  22.1 s | θi= 75.0 m | θo= 72.03 m | f= 72.59 m | e=  2.41 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  23.1 s | θi= 75.0 m | θo= 72.09 m | f= 72.28 m | e=  2.72 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  24.1 s | θi= 75.0 m | θo= 72.18 m | f= 72.22 m | e=  2.78 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  25.1 s | θi= 75.0 m | θo= 72.28 m | f= 72.09 m | e=  2.91 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  26.1 s | θi= 75.0 m | θo= 72.40 m | f= 72.77 m | e=  2.23 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  27.1 s | θi= 75.0 m | θo= 72.55 m | f= 73.02 m | e=  1.98 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  28.1 s | θi= 75.0 m | θo= 72.71 m | f= 73.63 m | e=  1.37 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  29.1 s | θi= 75.0 m | θo= 72.89 m | f= 73.55 m | e=  1.45 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  30.1 s | θi= 75.0 m | θo= 73.06 m | f= 73.77 m | e=  1.23 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  31.1 s | θi= 75.0 m | θo= 73.25 m | f= 73.18 m | e=  1.82 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  32.1 s | θi= 75.0 m | θo= 73.43 m | f= 72.92 m | e=  2.08 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  33.1 s | θi= 75.0 m | θo= 73.61 m | f= 73.38 m | e=  1.62 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  34.1 s | θi= 75.0 m | θo= 73.78 m | f= 72.94 m | e=  2.06 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  35.1 s | θi= 75.0 m | θo= 73.95 m | f= 73.24 m | e=  1.76 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  36.1 s | θi= 75.0 m | θo= 74.12 m | f= 74.42 m | e=  0.58 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  37.1 s | θi= 75.0 m | θo= 74.27 m | f= 73.68 m | e=  1.32 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  38.0 s | θi= 75.0 m | θo= 74.42 m | f= 73.38 m | e=  1.62 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  39.0 s | θi= 75.0 m | θo= 74.58 m | f= 74.08 m | e=  0.92 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  40.0 s | θi= 75.0 m | θo= 74.74 m | f= 74.60 m | e=  0.40 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  41.0 s | θi= 75.0 m | θo= 74.91 m | f= 75.55 m | e= -0.55 m | P=-0.11 D=-0.14 u=-0.24 (1734 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  42.0 s | θi= 75.0 m | θo= 75.01 m | f= 76.22 m | e= -1.22 m | P=-0.24 D=-0.04 u=-0.28 (1842 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  43.0 s | θi= 75.0 m | θo= 75.06 m | f= 74.68 m | e=  0.32 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  44.0 s | θi= 75.0 m | θo= 75.14 m | f= 74.97 m | e=  0.03 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  45.0 s | θi= 75.0 m | θo= 75.25 m | f= 73.83 m | e=  1.17 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  46.0 s | θi= 75.0 m | θo= 75.39 m | f= 74.55 m | e=  0.45 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  47.0 s | θi= 75.0 m | θo= 75.54 m | f= 76.16 m | e= -1.16 m | P=-0.23 D=-0.05 u=-0.29 (1857 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  48.0 s | θi= 75.0 m | θo= 75.63 m | f= 75.74 m | e= -0.74 m | P=-0.15 D=-0.04 u=-0.19 (1559 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  49.0 s | θi= 75.0 m | θo= 75.64 m | f= 75.45 m | e= -0.45 m | P=-0.09 D= 0.00 u=-0.09 (1273 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  50.0 s | θi= 75.0 m | θo= 75.67 m | f= 74.18 m | e=  0.82 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  51.0 s | θi= 75.0 m | θo= 75.76 m | f= 74.48 m | e=  0.52 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  52.0 s | θi= 75.0 m | θo= 75.85 m | f= 74.75 m | e=  0.25 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  53.0 s | θi= 75.0 m | θo= 75.94 m | f= 74.65 m | e=  0.35 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  54.0 s | θi= 75.0 m | θo= 76.02 m | f= 74.97 m | e=  0.03 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  55.0 s | θi= 75.0 m | θo= 76.11 m | f= 75.34 m | e= -0.34 m | P=-0.07 D=-0.04 u=-0.11 (1325 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  56.0 s | θi= 75.0 m | θo= 76.16 m | f= 76.74 m | e= -1.74 m | P=-0.35 D=-0.03 u=-0.38 (2127 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  57.0 s | θi= 75.0 m | θo= 76.14 m | f= 76.56 m | e= -1.56 m | P=-0.31 D=-0.00 u=-0.31 (1938 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  58.0 s | θi= 75.0 m | θo= 76.09 m | f= 75.86 m | e= -0.86 m | P=-0.17 D=-0.03 u=-0.20 (1607 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  59.0 s | θi= 75.0 m | θo= 76.04 m | f= 76.38 m | e= -1.38 m | P=-0.28 D= 0.00 u=-0.28 (1829 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  60.0 s | θi= 75.0 m | θo= 75.91 m | f= 77.31 m | e= -2.31 m | P=-0.46 D= 0.00 u=-0.46 (2389 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  61.0 s | θi= 75.0 m | θo= 75.65 m | f= 77.41 m | e= -2.41 m | P=-0.48 D= 0.00 u=-0.48 (2446 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  62.0 s | θi= 75.0 m | θo= 75.37 m | f= 76.25 m | e= -1.25 m | P=-0.25 D=-0.00 u=-0.25 (1754 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  63.0 s | θi= 75.0 m | θo= 75.16 m | f= 74.89 m | e=  0.11 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  64.0 s | θi= 75.0 m | θo= 75.03 m | f= 74.02 m | e=  0.98 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  65.0 s | θi= 75.0 m | θo= 74.97 m | f= 74.80 m | e=  0.20 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  66.0 s | θi= 75.0 m | θo= 74.94 m | f= 75.67 m | e= -0.67 m | P=-0.13 D=-0.05 u=-0.19 (1565 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  67.0 s | θi= 75.0 m | θo= 74.91 m | f= 74.14 m | e=  0.86 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  68.0 s | θi= 75.0 m | θo= 74.90 m | f= 73.75 m | e=  1.25 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  69.0 s | θi= 75.0 m | θo= 74.90 m | f= 73.88 m | e=  1.12 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  70.0 s | θi= 75.0 m | θo= 74.90 m | f= 74.10 m | e=  0.90 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  71.0 s | θi= 75.0 m | θo= 74.91 m | f= 74.52 m | e=  0.48 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  72.0 s | θi= 75.0 m | θo= 74.91 m | f= 74.59 m | e=  0.41 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  73.0 s | θi= 75.0 m | θo= 74.90 m | f= 76.13 m | e= -1.13 m | P=-0.23 D=-0.06 u=-0.29 (1874 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  74.0 s | θi= 75.0 m | θo= 74.86 m | f= 74.23 m | e=  0.77 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  75.0 s | θi= 75.0 m | θo= 74.82 m | f= 75.85 m | e= -0.85 m | P=-0.17 D= 0.00 u=-0.17 (1510 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  76.0 s | θi= 75.0 m | θo= 74.74 m | f= 74.91 m | e=  0.09 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  77.0 s | θi= 75.0 m | θo= 74.70 m | f= 74.74 m | e=  0.26 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  78.0 s | θi= 75.0 m | θo= 74.65 m | f= 74.85 m | e=  0.15 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  79.0 s | θi= 75.0 m | θo= 74.63 m | f= 74.34 m | e=  0.66 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  80.0 s | θi= 75.0 m | θo= 74.63 m | f= 74.59 m | e=  0.41 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  81.0 s | θi= 75.0 m | θo= 74.66 m | f= 75.08 m | e= -0.08 m | P=-0.02 D=-0.11 u=-0.12 (1374 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  82.0 s | θi= 75.0 m | θo= 74.69 m | f= 75.78 m | e= -0.78 m | P=-0.16 D=-0.07 u=-0.22 (1672 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  83.0 s | θi= 75.0 m | θo= 74.71 m | f= 74.89 m | e=  0.11 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  84.0 s | θi= 75.0 m | θo= 74.77 m | f= 74.84 m | e=  0.16 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  85.0 s | θi= 75.0 m | θo= 74.87 m | f= 74.03 m | e=  0.97 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  86.0 s | θi= 75.0 m | θo= 75.00 m | f= 74.69 m | e=  0.31 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  87.0 s | θi= 75.0 m | θo= 75.14 m | f= 73.90 m | e=  1.10 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  88.0 s | θi= 75.0 m | θo= 75.28 m | f= 73.80 m | e=  1.20 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  89.0 s | θi= 75.0 m | θo= 75.39 m | f= 74.37 m | e=  0.63 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  90.0 s | θi= 75.0 m | θo= 75.47 m | f= 76.39 m | e= -1.39 m | P=-0.28 D=-0.01 u=-0.29 (1860 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  91.0 s | θi= 75.0 m | θo= 75.42 m | f= 75.53 m | e= -0.53 m | P=-0.11 D= 0.00 u=-0.11 (1315 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  92.0 s | θi= 75.0 m | θo= 75.31 m | f= 74.85 m | e=  0.15 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  93.0 s | θi= 75.0 m | θo= 75.24 m | f= 74.78 m | e=  0.22 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  94.0 s | θi= 75.0 m | θo= 75.19 m | f= 75.68 m | e= -0.68 m | P=-0.14 D=-0.08 u=-0.22 (1660 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  95.0 s | θi= 75.0 m | θo= 75.13 m | f= 75.24 m | e= -0.24 m | P=-0.05 D=-0.07 u=-0.12 (1351 Hz) | θd=0.10 m/s | Advertencia sonora
+t=  96.0 s | θi= 75.0 m | θo= 75.12 m | f= 74.22 m | e=  0.78 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  97.0 s | θi= 75.0 m | θo= 75.15 m | f= 73.18 m | e=  1.82 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  98.0 s | θi= 75.0 m | θo= 75.25 m | f= 73.30 m | e=  1.70 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t=  99.0 s | θi= 75.0 m | θo= 75.36 m | f= 72.84 m | e=  2.16 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 100.0 s | θi= 75.0 m | θo= 75.49 m | f= 73.65 m | e=  1.35 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 101.0 s | θi= 75.0 m | θo= 75.61 m | f= 74.25 m | e=  0.75 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 102.0 s | θi= 75.0 m | θo= 75.74 m | f= 73.77 m | e=  1.23 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 103.0 s | θi= 75.0 m | θo= 75.89 m | f= 74.83 m | e=  0.17 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 104.0 s | θi= 75.0 m | θo= 76.05 m | f= 75.45 m | e= -0.45 m | P=-0.09 D=-0.10 u=-0.19 (1581 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 105.0 s | θi= 75.0 m | θo= 76.17 m | f= 75.29 m | e= -0.29 m | P=-0.06 D=-0.10 u=-0.16 (1481 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 106.0 s | θi= 75.0 m | θo= 76.19 m | f= 76.84 m | e= -1.84 m | P=-0.37 D= 0.00 u=-0.37 (2103 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 107.0 s | θi= 75.0 m | θo= 76.15 m | f= 77.15 m | e= -2.15 m | P=-0.43 D= 0.00 u=-0.43 (2292 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 108.0 s | θi= 75.0 m | θo= 76.08 m | f= 75.99 m | e= -0.99 m | P=-0.20 D= 0.00 u=-0.20 (1594 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 109.0 s | θi= 75.0 m | θo= 76.05 m | f= 76.05 m | e= -1.05 m | P=-0.21 D= 0.00 u=-0.21 (1628 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 110.0 s | θi= 75.0 m | θo= 76.01 m | f= 76.98 m | e= -1.98 m | P=-0.40 D= 0.00 u=-0.40 (2188 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 111.0 s | θi= 75.0 m | θo= 75.87 m | f= 77.39 m | e= -2.39 m | P=-0.48 D= 0.00 u=-0.48 (2432 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 112.0 s | θi= 75.0 m | θo= 75.69 m | f= 77.55 m | e= -2.55 m | P=-0.51 D= 0.00 u=-0.51 (2529 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 113.0 s | θi= 75.0 m | θo= 75.48 m | f= 75.30 m | e= -0.30 m | P=-0.06 D= 0.00 u=-0.06 (1183 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 114.0 s | θi= 75.0 m | θo= 75.31 m | f= 74.74 m | e=  0.26 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 115.0 s | θi= 75.0 m | θo= 75.25 m | f= 74.34 m | e=  0.66 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 116.0 s | θi= 75.0 m | θo= 75.26 m | f= 74.47 m | e=  0.53 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 117.0 s | θi= 75.0 m | θo= 75.33 m | f= 74.61 m | e=  0.39 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 118.0 s | θi= 75.0 m | θo= 75.45 m | f= 74.99 m | e=  0.01 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 119.0 s | θi= 75.0 m | θo= 75.57 m | f= 75.87 m | e= -0.87 m | P=-0.17 D=-0.11 u=-0.28 (1846 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 120.0 s | θi= 75.0 m | θo= 75.66 m | f= 74.27 m | e=  0.73 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 121.0 s | θi= 75.0 m | θo= 75.78 m | f= 75.56 m | e= -0.56 m | P=-0.11 D=-0.04 u=-0.15 (1449 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 122.0 s | θi= 75.0 m | θo= 75.84 m | f= 74.73 m | e=  0.27 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 123.0 s | θi= 75.0 m | θo= 75.88 m | f= 75.99 m | e= -0.99 m | P=-0.20 D=-0.06 u=-0.26 (1784 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 124.0 s | θi= 75.0 m | θo= 75.89 m | f= 74.85 m | e=  0.15 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 125.0 s | θi= 75.0 m | θo= 75.90 m | f= 74.42 m | e=  0.58 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 126.0 s | θi= 75.0 m | θo= 75.91 m | f= 74.67 m | e=  0.33 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 127.0 s | θi= 75.0 m | θo= 75.93 m | f= 75.05 m | e= -0.05 m | P=-0.01 D= 0.00 u=-0.01 (1028 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 128.0 s | θi= 75.0 m | θo= 75.91 m | f= 75.70 m | e= -0.70 m | P=-0.14 D=-0.01 u=-0.15 (1442 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 129.0 s | θi= 75.0 m | θo= 75.81 m | f= 76.58 m | e= -1.58 m | P=-0.32 D=-0.02 u=-0.34 (2016 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 130.0 s | θi= 75.0 m | θo= 75.61 m | f= 75.05 m | e= -0.05 m | P=-0.01 D= 0.00 u=-0.01 (1028 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 131.0 s | θi= 75.0 m | θo= 75.45 m | f= 74.99 m | e=  0.01 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 132.0 s | θi= 75.0 m | θo= 75.38 m | f= 74.54 m | e=  0.46 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 133.0 s | θi= 75.0 m | θo= 75.36 m | f= 74.60 m | e=  0.40 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 134.0 s | θi= 75.0 m | θo= 75.35 m | f= 74.26 m | e=  0.74 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 135.0 s | θi= 75.0 m | θo= 75.35 m | f= 74.41 m | e=  0.59 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 136.0 s | θi= 75.0 m | θo= 75.35 m | f= 75.25 m | e= -0.25 m | P=-0.05 D=-0.07 u=-0.12 (1348 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 137.0 s | θi= 75.0 m | θo= 75.34 m | f= 73.60 m | e=  1.40 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 138.0 s | θi= 75.0 m | θo= 75.33 m | f= 74.55 m | e=  0.45 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 139.0 s | θi= 75.0 m | θo= 75.33 m | f= 73.75 m | e=  1.25 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 140.0 s | θi= 75.0 m | θo= 75.33 m | f= 74.69 m | e=  0.31 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 141.0 s | θi= 75.0 m | θo= 75.33 m | f= 75.38 m | e= -0.38 m | P=-0.08 D=-0.10 u=-0.18 (1528 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 142.0 s | θi= 75.0 m | θo= 75.29 m | f= 75.49 m | e= -0.49 m | P=-0.10 D=-0.02 u=-0.12 (1355 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 143.0 s | θi= 75.0 m | θo= 75.21 m | f= 76.46 m | e= -1.46 m | P=-0.29 D=-0.01 u=-0.30 (1901 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 144.0 s | θi= 75.0 m | θo= 75.06 m | f= 76.36 m | e= -1.36 m | P=-0.27 D= 0.00 u=-0.27 (1818 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 145.0 s | θi= 75.0 m | θo= 74.84 m | f= 75.04 m | e= -0.04 m | P=-0.01 D= 0.00 u=-0.01 (1026 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 146.0 s | θi= 75.0 m | θo= 74.66 m | f= 74.96 m | e=  0.04 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 147.0 s | θi= 75.0 m | θo= 74.56 m | f= 73.74 m | e=  1.26 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 148.0 s | θi= 75.0 m | θo= 74.51 m | f= 74.75 m | e=  0.25 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 149.0 s | θi= 75.0 m | θo= 74.51 m | f= 74.26 m | e=  0.74 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 150.0 s | θi= 75.0 m | θo= 74.55 m | f= 74.72 m | e=  0.28 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 151.1 s | θi= 75.0 m | θo= 74.59 m | f= 74.84 m | e=  0.16 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 152.1 s | θi= 75.0 m | θo= 74.66 m | f= 73.88 m | e=  1.12 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 153.1 s | θi= 75.0 m | θo= 74.73 m | f= 75.50 m | e= -0.50 m | P=-0.10 D=-0.07 u=-0.17 (1521 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 154.1 s | θi= 75.0 m | θo= 74.77 m | f= 74.95 m | e=  0.05 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 155.1 s | θi= 75.0 m | θo= 74.81 m | f= 74.81 m | e=  0.19 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 156.1 s | θi= 75.0 m | θo= 74.88 m | f= 74.27 m | e=  0.73 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 157.1 s | θi= 75.0 m | θo= 74.96 m | f= 74.24 m | e=  0.76 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 158.1 s | θi= 75.0 m | θo= 75.08 m | f= 74.66 m | e=  0.34 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 159.1 s | θi= 75.0 m | θo= 75.22 m | f= 74.70 m | e=  0.30 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 160.1 s | θi= 75.0 m | θo= 75.37 m | f= 76.31 m | e= -1.31 m | P=-0.26 D=-0.06 u=-0.32 (1967 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 161.1 s | θi= 75.0 m | θo= 75.46 m | f= 73.85 m | e=  1.15 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 162.1 s | θi= 75.0 m | θo= 75.57 m | f= 74.96 m | e=  0.04 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 163.1 s | θi= 75.0 m | θo= 75.69 m | f= 76.30 m | e= -1.30 m | P=-0.26 D=-0.07 u=-0.33 (1982 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 164.1 s | θi= 75.0 m | θo= 75.79 m | f= 74.92 m | e=  0.08 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 165.1 s | θi= 75.0 m | θo= 75.87 m | f= 76.45 m | e= -1.45 m | P=-0.29 D= 0.00 u=-0.29 (1868 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 166.1 s | θi= 75.0 m | θo= 75.86 m | f= 76.18 m | e= -1.18 m | P=-0.24 D= 0.00 u=-0.24 (1711 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 167.1 s | θi= 75.0 m | θo= 75.87 m | f= 74.16 m | e=  0.84 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 168.1 s | θi= 75.0 m | θo= 75.93 m | f= 75.06 m | e= -0.06 m | P=-0.01 D=-0.03 u=-0.04 (1130 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 169.1 s | θi= 75.0 m | θo= 75.99 m | f= 77.13 m | e= -2.13 m | P=-0.43 D=-0.12 u=-0.54 (2628 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 170.1 s | θi= 75.0 m | θo= 75.95 m | f= 75.98 m | e= -0.98 m | P=-0.20 D= 0.00 u=-0.20 (1589 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 171.1 s | θi= 75.0 m | θo= 75.87 m | f= 76.81 m | e= -1.81 m | P=-0.36 D= 0.00 u=-0.36 (2087 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 172.1 s | θi= 75.0 m | θo= 75.78 m | f= 74.99 m | e=  0.01 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 173.1 s | θi= 75.0 m | θo= 75.79 m | f= 74.49 m | e=  0.51 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 174.1 s | θi= 75.0 m | θo= 75.85 m | f= 74.99 m | e=  0.01 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 175.1 s | θi= 75.0 m | θo= 75.94 m | f= 74.46 m | e=  0.54 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 176.1 s | θi= 75.0 m | θo= 76.03 m | f= 76.37 m | e= -1.37 m | P=-0.27 D= 0.00 u=-0.27 (1820 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 177.1 s | θi= 75.0 m | θo= 76.03 m | f= 75.57 m | e= -0.57 m | P=-0.11 D= 0.00 u=-0.11 (1341 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 178.1 s | θi= 75.0 m | θo= 76.00 m | f= 74.37 m | e=  0.63 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 179.1 s | θi= 75.0 m | θo= 76.02 m | f= 74.62 m | e=  0.38 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 180.1 s | θi= 75.0 m | θo= 76.10 m | f= 75.39 m | e= -0.39 m | P=-0.08 D=-0.01 u=-0.08 (1252 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 181.1 s | θi= 75.0 m | θo= 76.18 m | f= 76.23 m | e= -1.23 m | P=-0.25 D=-0.08 u=-0.33 (1985 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 182.1 s | θi= 75.0 m | θo= 76.18 m | f= 75.74 m | e= -0.74 m | P=-0.15 D= 0.00 u=-0.15 (1444 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 183.1 s | θi= 75.0 m | θo= 76.14 m | f= 75.84 m | e= -0.84 m | P=-0.17 D= 0.00 u=-0.17 (1502 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 184.1 s | θi= 75.0 m | θo= 76.11 m | f= 74.71 m | e=  0.29 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 185.1 s | θi= 75.0 m | θo= 76.17 m | f= 74.97 m | e=  0.03 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 186.1 s | θi= 75.0 m | θo= 76.27 m | f= 75.93 m | e= -0.93 m | P=-0.19 D=-0.02 u=-0.21 (1619 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 187.1 s | θi= 75.0 m | θo= 76.34 m | f= 76.45 m | e= -1.45 m | P=-0.29 D=-0.00 u=-0.30 (1887 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 188.1 s | θi= 75.0 m | θo= 76.31 m | f= 78.00 m | e= -3.00 m | P=-0.60 D= 0.00 u=-0.60 (2797 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 189.1 s | θi= 75.0 m | θo= 76.15 m | f= 77.10 m | e= -2.10 m | P=-0.42 D= 0.00 u=-0.42 (2260 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 190.1 s | θi= 75.0 m | θo= 75.93 m | f= 76.89 m | e= -1.89 m | P=-0.38 D= 0.00 u=-0.38 (2131 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 191.1 s | θi= 75.0 m | θo= 75.69 m | f= 75.82 m | e= -0.82 m | P=-0.16 D= 0.00 u=-0.16 (1490 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 192.1 s | θi= 75.0 m | θo= 75.53 m | f= 76.74 m | e= -1.74 m | P=-0.35 D= 0.00 u=-0.35 (2044 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 193.1 s | θi= 75.0 m | θo= 75.40 m | f= 74.59 m | e=  0.41 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 194.1 s | θi= 75.0 m | θo= 75.37 m | f= 74.08 m | e=  0.92 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 195.1 s | θi= 75.0 m | θo= 75.38 m | f= 74.44 m | e=  0.56 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 196.1 s | θi= 75.0 m | θo= 75.46 m | f= 75.05 m | e= -0.05 m | P=-0.01 D=-0.04 u=-0.05 (1151 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 197.1 s | θi= 75.0 m | θo= 75.54 m | f= 75.20 m | e= -0.20 m | P=-0.04 D= 0.00 u=-0.04 (1123 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 198.1 s | θi= 75.0 m | θo= 75.57 m | f= 74.40 m | e=  0.60 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 199.1 s | θi= 75.0 m | θo= 75.60 m | f= 75.03 m | e= -0.03 m | P=-0.01 D=-0.02 u=-0.03 (1080 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 200.1 s | θi= 75.0 m | θo= 75.65 m | f= 75.19 m | e= -0.19 m | P=-0.04 D=-0.01 u=-0.05 (1147 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 201.1 s | θi= 75.0 m | θo= 75.72 m | f= 74.94 m | e=  0.06 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.25 m/s | Zona segura
+t= 202.1 s | θi= 75.0 m | θo= 75.89 m | f= 74.46 m | e=  0.54 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.25 m/s | Zona segura
+t= 203.1 s | θi= 75.0 m | θo= 76.12 m | f= 74.64 m | e=  0.36 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.25 m/s | Zona segura
+t= 204.1 s | θi= 75.0 m | θo= 76.37 m | f= 76.12 m | e= -1.12 m | P=-0.22 D=-0.07 u=-0.29 (1869 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 205.1 s | θi= 75.0 m | θo= 76.51 m | f= 76.91 m | e= -1.91 m | P=-0.38 D=-0.08 u=-0.46 (2390 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 206.1 s | θi= 75.0 m | θo= 76.58 m | f= 76.83 m | e= -1.83 m | P=-0.37 D=-0.09 u=-0.46 (2371 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 207.1 s | θi= 75.0 m | θo= 76.58 m | f= 77.27 m | e= -2.27 m | P=-0.45 D=-0.03 u=-0.49 (2461 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 208.1 s | θi= 75.0 m | θo= 76.48 m | f= 76.68 m | e= -1.68 m | P=-0.34 D= 0.00 u=-0.34 (2007 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 209.1 s | θi= 75.0 m | θo= 76.39 m | f= 76.34 m | e= -1.34 m | P=-0.27 D= 0.00 u=-0.27 (1805 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 210.1 s | θi= 75.0 m | θo= 76.33 m | f= 75.69 m | e= -0.69 m | P=-0.14 D= 0.00 u=-0.14 (1413 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 211.1 s | θi= 75.0 m | θo= 76.24 m | f= 77.94 m | e= -2.94 m | P=-0.59 D=-0.05 u=-0.64 (2908 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 212.1 s | θi= 75.0 m | θo= 76.06 m | f= 76.09 m | e= -1.09 m | P=-0.22 D= 0.00 u=-0.22 (1652 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 213.1 s | θi= 75.0 m | θo= 75.89 m | f= 75.84 m | e= -0.84 m | P=-0.17 D= 0.00 u=-0.17 (1501 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 214.1 s | θi= 75.0 m | θo= 75.77 m | f= 76.36 m | e= -1.36 m | P=-0.27 D= 0.00 u=-0.27 (1816 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 215.1 s | θi= 75.0 m | θo= 75.67 m | f= 75.07 m | e= -0.07 m | P=-0.01 D=-0.04 u=-0.05 (1148 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 216.1 s | θi= 75.0 m | θo= 75.59 m | f= 75.86 m | e= -0.86 m | P=-0.17 D= 0.00 u=-0.17 (1517 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 217.1 s | θi= 75.0 m | θo= 75.50 m | f= 74.90 m | e=  0.10 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.25 m/s | Zona segura
+t= 218.1 s | θi= 75.0 m | θo= 75.51 m | f= 74.92 m | e=  0.08 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.25 m/s | Zona segura
+t= 219.1 s | θi= 75.0 m | θo= 75.55 m | f= 76.89 m | e= -1.89 m | P=-0.38 D=-0.00 u=-0.38 (2138 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 220.1 s | θi= 75.0 m | θo= 75.52 m | f= 75.92 m | e= -0.92 m | P=-0.18 D=-0.01 u=-0.19 (1575 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 221.1 s | θi= 75.0 m | θo= 75.49 m | f= 74.33 m | e=  0.67 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.25 m/s | Zona segura
+t= 222.1 s | θi= 75.0 m | θo= 75.56 m | f= 74.75 m | e=  0.25 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.25 m/s | Zona segura
+t= 223.1 s | θi= 75.0 m | θo= 75.70 m | f= 75.15 m | e= -0.15 m | P=-0.03 D=-0.04 u=-0.07 (1202 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 224.1 s | θi= 75.0 m | θo= 75.84 m | f= 75.30 m | e= -0.30 m | P=-0.06 D=-0.04 u=-0.10 (1301 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 225.1 s | θi= 75.0 m | θo= 75.92 m | f= 76.12 m | e= -1.12 m | P=-0.22 D= 0.00 u=-0.22 (1674 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 226.1 s | θi= 75.0 m | θo= 75.97 m | f= 76.50 m | e= -1.50 m | P=-0.30 D= 0.00 u=-0.30 (1899 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 227.1 s | θi= 75.0 m | θo= 75.99 m | f= 76.39 m | e= -1.39 m | P=-0.28 D= 0.00 u=-0.28 (1837 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 228.1 s | θi= 75.0 m | θo= 75.97 m | f= 75.42 m | e= -0.42 m | P=-0.08 D= 0.00 u=-0.08 (1251 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 229.1 s | θi= 75.0 m | θo= 75.97 m | f= 74.91 m | e=  0.09 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.25 m/s | Zona segura
+t= 230.1 s | θi= 75.0 m | θo= 76.02 m | f= 74.78 m | e=  0.22 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.25 m/s | Zona segura
+t= 231.1 s | θi= 75.0 m | θo= 76.12 m | f= 74.75 m | e=  0.25 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.25 m/s | Zona segura
+t= 232.1 s | θi= 75.0 m | θo= 76.22 m | f= 76.32 m | e= -1.32 m | P=-0.26 D=-0.06 u=-0.33 (1988 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 233.1 s | θi= 75.0 m | θo= 76.26 m | f= 77.50 m | e= -2.50 m | P=-0.50 D=-0.00 u=-0.50 (2500 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 234.1 s | θi= 75.0 m | θo= 76.22 m | f= 74.97 m | e=  0.03 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.25 m/s | Zona segura
+t= 235.1 s | θi= 75.0 m | θo= 76.28 m | f= 74.83 m | e=  0.17 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.25 m/s | Zona segura
+t= 236.1 s | θi= 75.0 m | θo= 76.42 m | f= 75.20 m | e= -0.20 m | P=-0.04 D=-0.10 u=-0.14 (1422 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 237.1 s | θi= 75.0 m | θo= 76.54 m | f= 77.86 m | e= -2.86 m | P=-0.57 D=-0.10 u=-0.68 (3031 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 238.1 s | θi= 75.0 m | θo= 76.46 m | f= 79.08 m | e= -4.08 m | P=-0.82 D= 0.00 u=-0.82 (3449 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 239.1 s | θi= 75.0 m | θo= 76.26 m | f= 77.80 m | e= -2.80 m | P=-0.56 D= 0.00 u=-0.56 (2679 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 240.1 s | θi= 75.0 m | θo= 76.04 m | f= 75.18 m | e= -0.18 m | P=-0.04 D= 0.00 u=-0.04 (1109 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 241.1 s | θi= 75.0 m | θo= 75.89 m | f= 75.21 m | e= -0.21 m | P=-0.04 D= 0.00 u=-0.04 (1124 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 242.1 s | θi= 75.0 m | θo= 75.81 m | f= 76.51 m | e= -1.51 m | P=-0.30 D= 0.00 u=-0.30 (1908 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 243.1 s | θi= 75.0 m | θo= 75.73 m | f= 76.50 m | e= -1.50 m | P=-0.30 D= 0.00 u=-0.30 (1897 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 244.1 s | θi= 75.0 m | θo= 75.64 m | f= 75.79 m | e= -0.79 m | P=-0.16 D=-0.04 u=-0.19 (1582 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 245.1 s | θi= 75.0 m | θo= 75.58 m | f= 76.59 m | e= -1.59 m | P=-0.32 D= 0.00 u=-0.32 (1956 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 246.1 s | θi= 75.0 m | θo= 75.52 m | f= 75.80 m | e= -0.80 m | P=-0.16 D= 0.00 u=-0.16 (1478 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 247.1 s | θi= 75.0 m | θo= 75.48 m | f= 75.78 m | e= -0.78 m | P=-0.16 D=-0.01 u=-0.16 (1491 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 248.1 s | θi= 75.0 m | θo= 75.41 m | f= 77.04 m | e= -2.04 m | P=-0.41 D= 0.00 u=-0.41 (2227 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 249.1 s | θi= 75.0 m | θo= 75.29 m | f= 74.52 m | e=  0.48 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.25 m/s | Zona segura
+t= 250.1 s | θi= 75.0 m | θo= 75.23 m | f= 74.78 m | e=  0.22 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.25 m/s | Zona segura
+t= 251.1 s | θi= 75.0 m | θo= 75.25 m | f= 74.90 m | e=  0.10 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.25 m/s | Zona segura
+t= 252.1 s | θi= 75.0 m | θo= 75.33 m | f= 74.96 m | e=  0.04 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.25 m/s | Zona segura
+t= 253.1 s | θi= 75.0 m | θo= 75.46 m | f= 74.75 m | e=  0.25 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.25 m/s | Zona segura
+t= 254.1 s | θi= 75.0 m | θo= 75.63 m | f= 76.16 m | e= -1.16 m | P=-0.23 D=-0.13 u=-0.37 (2097 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 255.1 s | θi= 75.0 m | θo= 75.82 m | f= 74.86 m | e=  0.14 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.25 m/s | Zona segura
+t= 256.1 s | θi= 75.0 m | θo= 76.01 m | f= 76.66 m | e= -1.66 m | P=-0.33 D=-0.13 u=-0.47 (2395 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 257.1 s | θi= 75.0 m | θo= 76.15 m | f= 75.49 m | e= -0.49 m | P=-0.10 D=-0.07 u=-0.17 (1503 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 258.1 s | θi= 75.0 m | θo= 76.28 m | f= 76.39 m | e= -1.39 m | P=-0.28 D=-0.10 u=-0.38 (2146 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 259.1 s | θi= 75.0 m | θo= 76.35 m | f= 75.96 m | e= -0.96 m | P=-0.19 D=-0.01 u=-0.20 (1594 Hz) | θd=0.25 m/s | Advertencia sonora
+t= 260.1 s | θi= 75.0 m | θo= 76.39 m | f= 77.90 m | e= -2.90 m | P=-0.58 D= 0.00 u=-0.58 (2740 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 261.1 s | θi= 75.0 m | θo= 76.30 m | f= 75.80 m | e= -0.80 m | P=-0.16 D= 0.00 u=-0.16 (1481 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 262.1 s | θi= 75.0 m | θo= 76.17 m | f= 76.26 m | e= -1.26 m | P=-0.25 D= 0.00 u=-0.25 (1754 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 263.1 s | θi= 75.0 m | θo= 76.06 m | f= 74.34 m | e=  0.66 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 264.1 s | θi= 75.0 m | θo= 76.00 m | f= 75.42 m | e= -0.42 m | P=-0.08 D= 0.00 u=-0.08 (1250 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 265.1 s | θi= 75.0 m | θo= 75.92 m | f= 75.69 m | e= -0.69 m | P=-0.14 D= 0.00 u=-0.14 (1412 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 266.1 s | θi= 75.0 m | θo= 75.81 m | f= 75.91 m | e= -0.91 m | P=-0.18 D= 0.00 u=-0.18 (1544 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 267.1 s | θi= 75.0 m | θo= 75.68 m | f= 76.41 m | e= -1.41 m | P=-0.28 D= 0.00 u=-0.28 (1844 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 268.1 s | θi= 75.0 m | θo= 75.49 m | f= 75.39 m | e= -0.39 m | P=-0.08 D= 0.00 u=-0.08 (1232 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 269.1 s | θi= 75.0 m | θo= 75.30 m | f= 74.93 m | e=  0.07 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 270.1 s | θi= 75.0 m | θo= 75.20 m | f= 74.48 m | e=  0.52 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 271.1 s | θi= 75.0 m | θo= 75.17 m | f= 74.51 m | e=  0.49 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 272.1 s | θi= 75.0 m | θo= 75.18 m | f= 74.58 m | e=  0.42 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 273.1 s | θi= 75.0 m | θo= 75.22 m | f= 74.02 m | e=  0.98 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 274.1 s | θi= 75.0 m | θo= 75.29 m | f= 74.61 m | e=  0.39 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 275.1 s | θi= 75.0 m | θo= 75.35 m | f= 74.99 m | e=  0.01 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 276.1 s | θi= 75.0 m | θo= 75.40 m | f= 74.88 m | e=  0.12 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 277.1 s | θi= 75.0 m | θo= 75.46 m | f= 74.88 m | e=  0.12 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 278.1 s | θi= 75.0 m | θo= 75.53 m | f= 73.92 m | e=  1.08 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 279.1 s | θi= 75.0 m | θo= 75.61 m | f= 74.05 m | e=  0.95 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 280.1 s | θi= 75.0 m | θo= 75.69 m | f= 74.77 m | e=  0.23 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 281.1 s | θi= 75.0 m | θo= 75.78 m | f= 74.80 m | e=  0.20 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 282.1 s | θi= 75.0 m | θo= 75.88 m | f= 75.49 m | e= -0.49 m | P=-0.10 D=-0.03 u=-0.13 (1399 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 283.1 s | θi= 75.0 m | θo= 75.98 m | f= 76.58 m | e= -1.58 m | P=-0.32 D= 0.00 u=-0.32 (1946 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 284.1 s | θi= 75.0 m | θo= 76.01 m | f= 74.93 m | e=  0.07 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 285.1 s | θi= 75.0 m | θo= 76.08 m | f= 75.75 m | e= -0.75 m | P=-0.15 D=-0.07 u=-0.22 (1651 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 286.1 s | θi= 75.0 m | θo= 76.16 m | f= 75.36 m | e= -0.36 m | P=-0.07 D=-0.09 u=-0.17 (1498 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 287.1 s | θi= 75.0 m | θo= 76.23 m | f= 74.33 m | e=  0.67 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 288.1 s | θi= 75.0 m | θo= 76.34 m | f= 74.91 m | e=  0.09 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 289.1 s | θi= 75.0 m | θo= 76.45 m | f= 75.50 m | e= -0.50 m | P=-0.10 D=-0.03 u=-0.13 (1385 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 290.1 s | θi= 75.0 m | θo= 76.50 m | f= 78.31 m | e= -3.31 m | P=-0.66 D= 0.00 u=-0.66 (2986 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 291.1 s | θi= 75.0 m | θo= 76.35 m | f= 78.80 m | e= -3.80 m | P=-0.76 D= 0.00 u=-0.76 (3279 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 292.1 s | θi= 75.0 m | θo= 76.03 m | f= 76.37 m | e= -1.37 m | P=-0.27 D= 0.00 u=-0.27 (1823 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 293.1 s | θi= 75.0 m | θo= 75.70 m | f= 74.83 m | e=  0.17 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 294.1 s | θi= 75.0 m | θo= 75.48 m | f= 74.63 m | e=  0.37 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 295.1 s | θi= 75.0 m | θo= 75.37 m | f= 74.84 m | e=  0.16 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 296.1 s | θi= 75.0 m | θo= 75.33 m | f= 76.64 m | e= -1.64 m | P=-0.33 D=-0.01 u=-0.34 (2028 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 297.1 s | θi= 75.0 m | θo= 75.24 m | f= 75.43 m | e= -0.43 m | P=-0.09 D= 0.00 u=-0.09 (1260 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 298.1 s | θi= 75.0 m | θo= 75.18 m | f= 74.86 m | e=  0.14 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 299.1 s | θi= 75.0 m | θo= 75.15 m | f= 74.37 m | e=  0.63 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 300.1 s | θi= 75.0 m | θo= 75.16 m | f= 74.38 m | e=  0.62 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 301.1 s | θi= 75.0 m | θo= 75.16 m | f= 74.41 m | e=  0.59 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 302.1 s | θi= 75.0 m | θo= 75.17 m | f= 74.78 m | e=  0.22 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 303.1 s | θi= 75.0 m | θo= 75.19 m | f= 74.86 m | e=  0.14 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 304.1 s | θi= 75.0 m | θo= 75.23 m | f= 75.16 m | e= -0.16 m | P=-0.03 D=-0.06 u=-0.09 (1271 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 305.1 s | θi= 75.0 m | θo= 75.27 m | f= 73.29 m | e=  1.71 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 306.1 s | θi= 75.0 m | θo= 75.36 m | f= 74.21 m | e=  0.79 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 307.1 s | θi= 75.0 m | θo= 75.47 m | f= 76.12 m | e= -1.12 m | P=-0.22 D=-0.02 u=-0.25 (1738 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 308.1 s | θi= 75.0 m | θo= 75.53 m | f= 75.97 m | e= -0.97 m | P=-0.19 D=-0.03 u=-0.22 (1664 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 309.1 s | θi= 75.0 m | θo= 75.56 m | f= 74.93 m | e=  0.07 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 310.1 s | θi= 75.0 m | θo= 75.64 m | f= 74.89 m | e=  0.11 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 311.1 s | θi= 75.0 m | θo= 75.74 m | f= 75.10 m | e= -0.10 m | P=-0.02 D=-0.01 u=-0.03 (1083 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 312.1 s | θi= 75.0 m | θo= 75.82 m | f= 74.78 m | e=  0.22 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 313.1 s | θi= 75.0 m | θo= 75.89 m | f= 75.27 m | e= -0.27 m | P=-0.05 D= 0.00 u=-0.05 (1163 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 314.1 s | θi= 75.0 m | θo= 75.92 m | f= 74.59 m | e=  0.41 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 315.1 s | θi= 75.0 m | θo= 75.93 m | f= 76.78 m | e= -1.78 m | P=-0.36 D=-0.02 u=-0.38 (2128 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 316.1 s | θi= 75.0 m | θo= 75.86 m | f= 74.65 m | e=  0.35 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 317.1 s | θi= 75.0 m | θo= 75.81 m | f= 75.03 m | e= -0.03 m | P=-0.01 D=-0.09 u=-0.10 (1295 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 318.1 s | θi= 75.0 m | θo= 75.76 m | f= 74.81 m | e=  0.19 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 319.1 s | θi= 75.0 m | θo= 75.74 m | f= 74.57 m | e=  0.43 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 320.1 s | θi= 75.0 m | θo= 75.73 m | f= 74.58 m | e=  0.42 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 321.1 s | θi= 75.0 m | θo= 75.74 m | f= 74.66 m | e=  0.34 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 322.1 s | θi= 75.0 m | θo= 75.79 m | f= 74.53 m | e=  0.47 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 323.1 s | θi= 75.0 m | θo= 75.86 m | f= 74.16 m | e=  0.84 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 324.1 s | θi= 75.0 m | θo= 75.95 m | f= 74.51 m | e=  0.49 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 325.1 s | θi= 75.0 m | θo= 76.07 m | f= 74.55 m | e=  0.45 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 326.1 s | θi= 75.0 m | θo= 76.21 m | f= 76.11 m | e= -1.11 m | P=-0.22 D=-0.07 u=-0.29 (1882 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 327.1 s | θi= 75.0 m | θo= 76.30 m | f= 76.45 m | e= -1.45 m | P=-0.29 D=-0.03 u=-0.32 (1966 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 328.1 s | θi= 75.0 m | θo= 76.28 m | f= 76.76 m | e= -1.76 m | P=-0.35 D= 0.00 u=-0.35 (2055 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 329.1 s | θi= 75.0 m | θo= 76.14 m | f= 76.84 m | e= -1.84 m | P=-0.37 D= 0.00 u=-0.37 (2106 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 330.1 s | θi= 75.0 m | θo= 75.94 m | f= 75.61 m | e= -0.61 m | P=-0.12 D= 0.00 u=-0.12 (1365 Hz) | θd=1.10 m/s | Advertencia sonora
+t= 331.1 s | θi= 75.0 m | θo= 76.00 m | f= 76.41 m | e= -1.41 m | P=-0.28 D=-0.10 u=-0.38 (2146 Hz) | θd=1.10 m/s | Advertencia sonora
+t= 332.1 s | θi= 75.0 m | θo= 76.44 m | f= 76.10 m | e= -1.10 m | P=-0.22 D=-0.26 u=-0.48 (2440 Hz) | θd=1.10 m/s | Advertencia sonora
+t= 333.1 s | θi= 75.0 m | θo= 77.10 m | f= 76.42 m | e= -1.42 m | P=-0.28 D=-0.28 u=-0.57 (2700 Hz) | θd=1.10 m/s | Advertencia sonora
+t= 334.1 s | θi= 75.0 m | θo= 77.89 m | f= 77.34 m | e= -2.34 m | P=-0.47 D=-0.41 u=-0.88 (3637 Hz) | θd=1.10 m/s | Advertencia sonora
+t= 335.1 s | θi= 75.0 m | θo= 78.77 m | f= 78.78 m | e= -3.78 m | P=-0.76 D=-0.47 u=-1.00 (4000 Hz) | θd=1.10 m/s | Advertencia sonora
+t= 336.1 s | θi= 75.0 m | θo= 79.31 m | f= 78.78 m | e= -3.78 m | P=-0.76 D=-0.06 u=-0.81 (3437 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 337.1 s | θi= 75.0 m | θo= 79.34 m | f= 79.27 m | e= -4.27 m | P=-0.85 D= 0.00 u=-0.85 (3565 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 338.1 s | θi= 75.0 m | θo= 79.07 m | f= 78.42 m | e= -3.42 m | P=-0.68 D= 0.00 u=-0.68 (3049 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 339.1 s | θi= 75.0 m | θo= 78.61 m | f= 79.32 m | e= -4.32 m | P=-0.86 D= 0.00 u=-0.86 (3594 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 340.1 s | θi= 75.0 m | θo= 78.02 m | f= 78.97 m | e= -3.97 m | P=-0.79 D= 0.00 u=-0.79 (3382 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 341.1 s | θi= 75.0 m | θo= 77.36 m | f= 76.85 m | e= -1.85 m | P=-0.37 D= 0.00 u=-0.37 (2112 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 342.1 s | θi= 75.0 m | θo= 76.81 m | f= 76.01 m | e= -1.01 m | P=-0.20 D= 0.00 u=-0.20 (1607 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 343.1 s | θi= 75.0 m | θo= 76.37 m | f= 77.33 m | e= -2.33 m | P=-0.47 D= 0.00 u=-0.47 (2398 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 344.1 s | θi= 75.0 m | θo= 75.98 m | f= 75.63 m | e= -0.63 m | P=-0.13 D= 0.00 u=-0.13 (1379 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 345.1 s | θi= 75.0 m | θo= 75.72 m | f= 76.44 m | e= -1.44 m | P=-0.29 D= 0.00 u=-0.29 (1865 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 346.1 s | θi= 75.0 m | θo= 75.56 m | f= 74.84 m | e=  0.16 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 347.1 s | θi= 75.0 m | θo= 75.48 m | f= 74.82 m | e=  0.18 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 348.1 s | θi= 75.0 m | θo= 75.45 m | f= 76.94 m | e= -1.94 m | P=-0.39 D= 0.00 u=-0.39 (2162 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 349.1 s | θi= 75.0 m | θo= 75.35 m | f= 74.69 m | e=  0.31 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 350.1 s | θi= 75.0 m | θo= 75.31 m | f= 74.20 m | e=  0.80 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 351.1 s | θi= 75.0 m | θo= 75.36 m | f= 74.28 m | e=  0.72 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 352.1 s | θi= 75.0 m | θo= 75.47 m | f= 74.37 m | e=  0.63 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 353.1 s | θi= 75.0 m | θo= 75.60 m | f= 77.56 m | e= -2.56 m | P=-0.51 D=-0.04 u=-0.55 (2642 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 354.1 s | θi= 75.0 m | θo= 75.61 m | f= 75.80 m | e= -0.80 m | P=-0.16 D= 0.00 u=-0.16 (1477 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 355.1 s | θi= 75.0 m | θo= 75.59 m | f= 74.99 m | e=  0.01 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 356.1 s | θi= 75.0 m | θo= 75.63 m | f= 74.82 m | e=  0.18 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 357.1 s | θi= 75.0 m | θo= 75.70 m | f= 75.19 m | e= -0.19 m | P=-0.04 D=-0.03 u=-0.07 (1215 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 358.1 s | θi= 75.0 m | θo= 75.78 m | f= 74.48 m | e=  0.52 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 359.1 s | θi= 75.0 m | θo= 75.88 m | f= 75.97 m | e= -0.97 m | P=-0.19 D=-0.11 u=-0.30 (1903 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 360.1 s | θi= 75.0 m | θo= 75.96 m | f= 75.15 m | e= -0.15 m | P=-0.03 D= 0.00 u=-0.03 (1090 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 361.1 s | θi= 75.0 m | θo= 76.03 m | f= 74.97 m | e=  0.03 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 362.1 s | θi= 75.0 m | θo= 76.13 m | f= 74.80 m | e=  0.20 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 363.1 s | θi= 75.0 m | θo= 76.25 m | f= 75.11 m | e= -0.11 m | P=-0.02 D=-0.13 u=-0.16 (1466 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 364.1 s | θi= 75.0 m | θo= 76.33 m | f= 75.38 m | e= -0.38 m | P=-0.08 D=-0.05 u=-0.13 (1380 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 365.1 s | θi= 75.0 m | θo= 76.39 m | f= 74.89 m | e=  0.11 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 366.1 s | θi= 75.0 m | θo= 76.48 m | f= 75.43 m | e= -0.43 m | P=-0.09 D=-0.11 u=-0.19 (1580 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 367.1 s | θi= 75.0 m | θo= 76.54 m | f= 76.97 m | e= -1.97 m | P=-0.39 D= 0.00 u=-0.39 (2184 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 368.1 s | θi= 75.0 m | θo= 76.51 m | f= 75.62 m | e= -0.62 m | P=-0.12 D= 0.00 u=-0.12 (1370 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 369.1 s | θi= 75.0 m | θo= 76.50 m | f= 75.43 m | e= -0.43 m | P=-0.09 D= 0.00 u=-0.09 (1256 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 370.1 s | θi= 75.0 m | θo= 76.50 m | f= 75.10 m | e= -0.10 m | P=-0.02 D=-0.04 u=-0.06 (1171 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 371.1 s | θi= 75.0 m | θo= 76.48 m | f= 78.06 m | e= -3.06 m | P=-0.61 D= 0.00 u=-0.61 (2835 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 372.1 s | θi= 75.0 m | θo= 76.31 m | f= 76.91 m | e= -1.91 m | P=-0.38 D= 0.00 u=-0.38 (2145 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 373.1 s | θi= 75.0 m | θo= 76.06 m | f= 76.14 m | e= -1.14 m | P=-0.23 D= 0.00 u=-0.23 (1685 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 374.1 s | θi= 75.0 m | θo= 75.86 m | f= 75.50 m | e= -0.50 m | P=-0.10 D= 0.00 u=-0.10 (1298 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 375.1 s | θi= 75.0 m | θo= 75.69 m | f= 76.09 m | e= -1.09 m | P=-0.22 D= 0.00 u=-0.22 (1655 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 376.1 s | θi= 75.0 m | θo= 75.55 m | f= 74.97 m | e=  0.03 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 377.1 s | θi= 75.0 m | θo= 75.51 m | f= 74.20 m | e=  0.80 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 378.1 s | θi= 75.0 m | θo= 75.55 m | f= 74.87 m | e=  0.13 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 379.1 s | θi= 75.0 m | θo= 75.65 m | f= 75.16 m | e= -0.16 m | P=-0.03 D=-0.05 u=-0.08 (1248 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 380.1 s | θi= 75.0 m | θo= 75.72 m | f= 78.25 m | e= -3.25 m | P=-0.65 D=-0.04 u=-0.69 (3074 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 381.1 s | θi= 75.0 m | θo= 75.63 m | f= 77.72 m | e= -2.72 m | P=-0.54 D= 0.00 u=-0.54 (2634 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 382.1 s | θi= 75.0 m | θo= 75.47 m | f= 76.42 m | e= -1.42 m | P=-0.28 D= 0.00 u=-0.28 (1852 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 383.1 s | θi= 75.0 m | θo= 75.34 m | f= 74.47 m | e=  0.53 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 384.1 s | θi= 75.0 m | θo= 75.32 m | f= 75.42 m | e= -0.42 m | P=-0.08 D= 0.00 u=-0.08 (1250 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 385.1 s | θi= 75.0 m | θo= 75.34 m | f= 77.19 m | e= -2.19 m | P=-0.44 D=-0.05 u=-0.48 (2448 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 386.1 s | θi= 75.0 m | θo= 75.27 m | f= 75.85 m | e= -0.85 m | P=-0.17 D= 0.00 u=-0.17 (1510 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 387.1 s | θi= 75.0 m | θo= 75.23 m | f= 75.38 m | e= -0.38 m | P=-0.08 D=-0.01 u=-0.09 (1260 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 388.1 s | θi= 75.0 m | θo= 75.22 m | f= 75.53 m | e= -0.53 m | P=-0.11 D= 0.00 u=-0.11 (1321 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 389.1 s | θi= 75.0 m | θo= 75.24 m | f= 74.14 m | e=  0.86 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 390.1 s | θi= 75.0 m | θo= 75.29 m | f= 73.35 m | e=  1.65 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 391.1 s | θi= 75.0 m | θo= 75.34 m | f= 73.47 m | e=  1.53 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 392.1 s | θi= 75.0 m | θo= 75.40 m | f= 74.12 m | e=  0.88 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 393.1 s | θi= 75.0 m | θo= 75.44 m | f= 74.59 m | e=  0.41 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 394.1 s | θi= 75.0 m | θo= 75.46 m | f= 74.70 m | e=  0.30 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 395.1 s | θi= 75.0 m | θo= 75.47 m | f= 75.88 m | e= -0.88 m | P=-0.18 D=-0.03 u=-0.20 (1604 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 396.1 s | θi= 75.0 m | θo= 75.42 m | f= 74.27 m | e=  0.73 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 397.1 s | θi= 75.0 m | θo= 75.40 m | f= 73.76 m | e=  1.24 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 398.1 s | θi= 75.0 m | θo= 75.39 m | f= 74.73 m | e=  0.27 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 399.1 s | θi= 75.0 m | θo= 75.41 m | f= 74.27 m | e=  0.73 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 400.1 s | θi= 75.0 m | θo= 75.42 m | f= 73.75 m | e=  1.25 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 401.1 s | θi= 75.0 m | θo= 75.45 m | f= 74.90 m | e=  0.10 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 402.1 s | θi= 75.0 m | θo= 75.48 m | f= 74.82 m | e=  0.18 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 403.1 s | θi= 75.0 m | θo= 75.50 m | f= 75.05 m | e= -0.05 m | P=-0.01 D=-0.01 u=-0.02 (1065 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 404.1 s | θi= 75.0 m | θo= 75.49 m | f= 76.13 m | e= -1.13 m | P=-0.23 D= 0.00 u=-0.23 (1677 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 405.1 s | θi= 75.0 m | θo= 75.41 m | f= 76.20 m | e= -1.20 m | P=-0.24 D= 0.00 u=-0.24 (1718 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 406.1 s | θi= 75.0 m | θo= 75.29 m | f= 74.42 m | e=  0.58 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 407.1 s | θi= 75.0 m | θo= 75.20 m | f= 75.08 m | e= -0.08 m | P=-0.02 D= 0.00 u=-0.02 (1046 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 408.1 s | θi= 75.0 m | θo= 75.13 m | f= 76.04 m | e= -1.04 m | P=-0.21 D=-0.04 u=-0.25 (1757 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 409.1 s | θi= 75.0 m | θo= 75.06 m | f= 74.98 m | e=  0.02 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 410.1 s | θi= 75.0 m | θo= 75.01 m | f= 74.43 m | e=  0.57 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 411.1 s | θi= 75.0 m | θo= 74.98 m | f= 75.50 m | e= -0.50 m | P=-0.10 D=-0.01 u=-0.11 (1316 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 412.1 s | θi= 75.0 m | θo= 74.95 m | f= 74.57 m | e=  0.43 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 413.1 s | θi= 75.0 m | θo= 74.94 m | f= 74.49 m | e=  0.51 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 414.1 s | θi= 75.0 m | θo= 74.93 m | f= 74.69 m | e=  0.31 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 415.1 s | θi= 75.0 m | θo= 74.92 m | f= 75.25 m | e= -0.25 m | P=-0.05 D=-0.06 u=-0.11 (1332 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 416.1 s | θi= 75.0 m | θo= 74.92 m | f= 74.86 m | e=  0.14 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 417.1 s | θi= 75.0 m | θo= 74.96 m | f= 75.67 m | e= -0.67 m | P=-0.13 D=-0.06 u=-0.20 (1588 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 418.1 s | θi= 75.0 m | θo= 75.05 m | f= 75.00 m | e=  0.00 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 419.1 s | θi= 75.0 m | θo= 75.17 m | f= 74.63 m | e=  0.37 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 420.1 s | θi= 75.0 m | θo= 75.32 m | f= 74.87 m | e=  0.13 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 421.1 s | θi= 75.0 m | θo= 75.48 m | f= 74.33 m | e=  0.67 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 422.1 s | θi= 75.0 m | θo= 75.66 m | f= 74.88 m | e=  0.12 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 423.1 s | θi= 75.0 m | θo= 75.82 m | f= 74.94 m | e=  0.06 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 424.1 s | θi= 75.0 m | θo= 75.96 m | f= 75.54 m | e= -0.54 m | P=-0.11 D=-0.06 u=-0.17 (1515 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 425.1 s | θi= 75.0 m | θo= 76.05 m | f= 75.90 m | e= -0.90 m | P=-0.18 D=-0.02 u=-0.20 (1585 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 426.1 s | θi= 75.0 m | θo= 76.09 m | f= 76.09 m | e= -1.09 m | P=-0.22 D= 0.00 u=-0.22 (1652 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 427.1 s | θi= 75.0 m | θo= 76.05 m | f= 75.56 m | e= -0.56 m | P=-0.11 D= 0.00 u=-0.11 (1336 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 428.1 s | θi= 75.0 m | θo= 75.98 m | f= 77.08 m | e= -2.08 m | P=-0.42 D=-0.00 u=-0.42 (2260 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 429.1 s | θi= 75.0 m | θo= 75.85 m | f= 76.04 m | e= -1.04 m | P=-0.21 D= 0.00 u=-0.21 (1624 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 430.1 s | θi= 75.0 m | θo= 75.68 m | f= 77.36 m | e= -2.36 m | P=-0.47 D= 0.00 u=-0.47 (2417 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 431.1 s | θi= 75.0 m | θo= 75.47 m | f= 77.79 m | e= -2.79 m | P=-0.56 D= 0.00 u=-0.56 (2674 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 432.1 s | θi= 75.0 m | θo= 75.20 m | f= 76.17 m | e= -1.17 m | P=-0.23 D= 0.00 u=-0.23 (1704 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 433.1 s | θi= 75.0 m | θo= 74.96 m | f= 74.80 m | e=  0.20 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 434.1 s | θi= 75.0 m | θo= 74.84 m | f= 75.50 m | e= -0.50 m | P=-0.10 D= 0.00 u=-0.10 (1302 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 435.1 s | θi= 75.0 m | θo= 74.77 m | f= 74.08 m | e=  0.92 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 436.1 s | θi= 75.0 m | θo= 74.76 m | f= 74.44 m | e=  0.56 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 437.1 s | θi= 75.0 m | θo= 74.78 m | f= 74.63 m | e=  0.37 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 438.1 s | θi= 75.0 m | θo= 74.83 m | f= 75.66 m | e= -0.66 m | P=-0.13 D=-0.07 u=-0.20 (1593 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 439.1 s | θi= 75.0 m | θo= 74.89 m | f= 74.93 m | e=  0.07 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 440.1 s | θi= 75.0 m | θo= 74.92 m | f= 75.86 m | e= -0.86 m | P=-0.17 D=-0.04 u=-0.22 (1650 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 441.1 s | θi= 75.0 m | θo= 74.89 m | f= 75.39 m | e= -0.39 m | P=-0.08 D= 0.00 u=-0.08 (1236 Hz) | θd=0.10 m/s | Advertencia sonora
+t= 442.1 s | θi= 75.0 m | θo= 74.90 m | f= 73.59 m | e=  1.41 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 443.1 s | θi= 75.0 m | θo= 74.95 m | f= 74.11 m | e=  0.89 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 444.1 s | θi= 75.0 m | θo= 75.03 m | f= 74.80 m | e=  0.20 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 445.1 s | θi= 75.0 m | θo= 75.11 m | f= 74.39 m | e=  0.61 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 446.1 s | θi= 75.0 m | θo= 75.16 m | f= 74.52 m | e=  0.48 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 447.1 s | θi= 75.0 m | θo= 75.22 m | f= 74.45 m | e=  0.55 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 448.1 s | θi= 75.0 m | θo= 75.31 m | f= 74.83 m | e=  0.17 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
+t= 449.1 s | θi= 75.0 m | θo= 75.44 m | f= 74.24 m | e=  0.76 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.10 m/s | Zona segura
