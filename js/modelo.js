@@ -226,6 +226,7 @@
       this.estado = this.lazo_abierto ? "Lazo abierto (sin control)" : "Zona segura";
       this.franja = "segura";
       this.t_audio_max = 0.0;
+      this.t_dentro_rearme = 0.0;
       this.t_ult_pulso = -99.0;
       this.pulsos = 0;
       this.total_pulsos = 0;
@@ -517,6 +518,7 @@
         if (d < -1.0) {
           this.escape = false;
           this.pulsos = 0;
+          this.t_dentro_rearme = 0.0;
           this.registrarEvento("REARME", "Animal reingresó >1 m dentro del potrero: collar rearmado");
         }
         this.u = 0.0;
@@ -526,8 +528,26 @@
         return;
       }
 
-      if (this.e > 1.0) {
-        this.pulsos = 0;
+      // Reinicio de pulsos consecutivos al retornar >1 m dentro del limite virtual (coherente con rearme ESCAPE):
+      // - Inmediato si regresa a zona segura profunda (e > 1 m).
+      // - Confirmado tras 2 s continuos con d < -1 m (evita reinicios espurios por ruido GNSS sobre el borde).
+      if (this.pulsos > 0) {
+        if (this.e > 1.0) {
+          this.pulsos = 0;
+          this.t_dentro_rearme = 0.0;
+          this.registrarEvento("REARME", "Animal retornó a zona segura: contador de pulsos reiniciado (0/" + PARAMS.MAX_PULSOS + ")");
+        } else if (d < -1.0 && this.pulso_activo <= 0) {
+          this.t_dentro_rearme += this.T;
+          if (this.t_dentro_rearme >= PARAMS.REFRACTARIO) {
+            this.pulsos = 0;
+            this.t_dentro_rearme = 0.0;
+            this.registrarEvento("REARME", "Animal reingresó >1 m dentro del potrero: contador de pulsos reiniciado (0/" + PARAMS.MAX_PULSOS + ")");
+          }
+        } else {
+          this.t_dentro_rearme = 0.0;
+        }
+      } else {
+        this.t_dentro_rearme = 0.0;
       }
 
       if (this.e >= 0) {
@@ -923,6 +943,7 @@
     let u = -clip(K_p * pen_eq, 0.0, 1.0);
     let hist_fuera = [false, false, false];
     let t_audio_max = 0.0;
+    let t_dentro_rearme = 0.0;
     let t_ult_pulso = -99.0;
     let pulso_activo = 0.0;
     let pulsos = 0;
@@ -941,34 +962,54 @@
         x_est = x_est + v * T;
         x_est = x_est + PARAMS.ALFA * (x - x_est);
         const e_m = theta_i - x_est;
+        const d_m = x_est - X_lim;
         const dedt = -v;
         T = e_m < 0 ? PARAMS.T_CERCA : PARAMS.T_NORMAL;
         hist_fuera = [hist_fuera[1], hist_fuera[2], e_m <= -BANDA];
         const fuera_conf = (hist_fuera[0] ? 1 : 0) + (hist_fuera[1] ? 1 : 0) + (hist_fuera[2] ? 1 : 0) >= 2;
 
         if (escape) {
-          if (x_est < X_lim - 1.0) {
+          if (d_m < -1.0) {
             escape = false;
             pulsos = 0;
+            t_dentro_rearme = 0.0;
           }
           u = 0.0;
-        } else if (e_m >= 0) {
-          u = 0.0;
-          t_audio_max = 0.0;
-          if (e_m > 1.0) pulsos = 0;
         } else {
-          u = clip(K_p * e_m + K_d * Math.min(dedt, 0.0), -1.0, 0.0);
-          if (u <= -1.0 && fuera_conf && dedt < 0) {
-            t_audio_max += T;
+          if (pulsos > 0) {
+            if (e_m > 1.0) {
+              pulsos = 0;
+              t_dentro_rearme = 0.0;
+            } else if (d_m < -1.0 && pulso_activo <= 0) {
+              t_dentro_rearme += T;
+              if (t_dentro_rearme >= PARAMS.REFRACTARIO) {
+                pulsos = 0;
+                t_dentro_rearme = 0.0;
+              }
+            } else {
+              t_dentro_rearme = 0.0;
+            }
           } else {
-            t_audio_max = 0.0;
+            t_dentro_rearme = 0.0;
           }
-          if (t_audio_max >= PARAMS.T_AUDIO_MAX && (t - t_ult_pulso) >= PARAMS.REFRACTARIO) {
-            pulsos += 1;
-            t_ult_pulso = t;
-            pulso_activo = 3.0;
+
+          if (e_m >= 0) {
+            u = 0.0;
             t_audio_max = 0.0;
-            if (pulsos >= PARAMS.MAX_PULSOS) escape = true;
+          } else {
+            u = clip(K_p * e_m + K_d * Math.min(dedt, 0.0), -1.0, 0.0);
+            if (u <= -1.0 && fuera_conf && dedt < 0) {
+              t_audio_max += T;
+            } else {
+              t_audio_max = 0.0;
+            }
+            if (t_audio_max >= PARAMS.T_AUDIO_MAX && (t - t_ult_pulso) >= PARAMS.REFRACTARIO) {
+              pulsos += 1;
+              t_ult_pulso = t;
+              pulso_activo = 3.0;
+              t_audio_max = 0.0;
+              if (pulsos >= PARAMS.MAX_PULSOS) escape = true;
+            }
           }
         }
         t_muestra = t + T;
