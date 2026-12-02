@@ -230,7 +230,7 @@
         { title: "1) Entrada θ_i [m] y límite X_lím (trazos)", key: "theta_i", col: "#C9362B", refBand: true },
         { title: "2) Salida real θ_o [m]", key: "theta_o", col: "#7A4624" },
         { title: "3) Realimentación f [m] (GNSS filtrado)", key: "f", col: "#1E6FA8" },
-        { title: "4) Error e = θ_i − f [m] (0 m seguro · −5 m falla)", key: "e", col: "#6E3EA8", errLines: true },
+        { title: "4) Error e = θ_i − f [m] (0 m seguro · −5 m pulso)", key: "e", col: "#6E3EA8", errLines: true },
         { title: "5) Controlador u = K_p·e + K_d·de/dt (P azul · D rojo · ▼ pulso)", key: "u", col: "#D97706", isU: true },
         { title: "6) Perturbación θ_d [m/s]", key: "theta_d", col: "#2F7D4A" }
       ];
