@@ -3,14 +3,17 @@
 Trabajo Final Integrador de **Teoría de Control / Tecnologías para la Automatización** (UTN FRBA, comisión K-4572, prof. Omar Civale).  
 **Autores:** Medici Dante (213.878-5) y Escobar Karlene (203.589-3).
 
-Aplicación web interactiva en **HTML, CSS y JavaScript puro** (sin dependencias ni instalaciones) que simula en tiempo real el lazo cerrado de un collar de cerco virtual para ganado, con diorama isométrico 3D en pixel-art, las 6 señales del lazo, análisis de umbral de falla, plano complejo *s*, entorno físico y exportación profesional de datos e imágenes.
+- **Simulador en vivo (Vercel):** https://cerco-virtual-ganado-simulacion.vercel.app/
+- **Repositorio (GitHub):** https://github.com/DanteMedici/cerco-virtual-ganado-simulacion.git
+
+Aplicación web interactiva en **HTML, CSS y JavaScript puro** (sin dependencias ni instalaciones) que simula en tiempo real el lazo cerrado de un collar de cerco virtual para ganado, con vista isométrica 3D, las 6 señales del lazo, análisis de umbral de falla, plano complejo *s*, entorno físico y exportación profesional de datos e imágenes.
 
 ---
 
 ## Cómo ejecutarlo
 
-1. Abrir directamente [`index.html`](index.html) en cualquier navegador moderno (Chrome, Edge, Firefox, Safari) haciendo doble clic.
-2. También está listo para publicarse directamente en **GitHub Pages** desde la rama principal.
+1. **En línea (recomendado):** abrir [https://cerco-virtual-ganado-simulacion.vercel.app/](https://cerco-virtual-ganado-simulacion.vercel.app/) desde cualquier navegador.
+2. **En forma local:** abrir directamente [`index.html`](index.html) haciendo doble clic (sin servidor ni instalaciones).
 
 ---
 
