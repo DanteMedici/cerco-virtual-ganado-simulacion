@@ -1,26 +1,9 @@
-1_transitorio | t =   51.4 s | limite =   80 m | θi =   75 m | θo =  75.79 m | f =  75.59 m | e =  -0.59 m | P = -0.12 | D = -0.15 | u = -0.27 | tono = 1808 Hz | θd = 0.10 m/s | pulsos = 0 | Advertencia sonora
-2_equilibrio | t =  190.0 s | limite =   80 m | θi =   75 m | θo =  75.94 m | f =  77.70 m | e =  -2.70 m | P = -0.54 | D =  0.00 | u = -0.54 | tono = 2621 Hz | θd = 0.10 m/s | pulsos = 0 | Advertencia sonora
-3_perturbacion | t =  254.2 s | limite =   80 m | θi =   75 m | θo =  75.66 m | f =  76.16 m | e =  -1.16 m | P = -0.23 | D = -0.13 | u = -0.37 | tono = 2097 Hz | θd = 0.25 m/s | pulsos = 0 | Advertencia sonora
-4_reequilibrio | t =  322.8 s | limite =   80 m | θi =   75 m | θo =  75.85 m | f =  75.46 m | e =  -0.46 m | P = -0.09 | D = -0.07 | u = -0.16 | tono = 1476 Hz | θd = 0.10 m/s | pulsos = 0 | Advertencia sonora
-5_susto | t =  334.0 s | limite =   80 m | θi =   75 m | θo =  77.85 m | f =  77.60 m | e =  -2.60 m | P = -0.52 | D = -0.36 | u = -0.88 | tono = 3625 Hz | θd = 1.10 m/s | pulsos = 0 | Advertencia sonora
-6_cambio_limite | t =  395.0 s | limite =   60 m | θi =   55 m | θo =  63.92 m | f =  65.11 m | e = -10.11 m | P = -2.02 | D =  0.00 | u = -1.00 | tono = 4000 Hz | θd = 0.10 m/s | pulsos = 0 | Advertencia sonora
-7_nuevo_equilibrio | t =  504.4 s | limite =   60 m | θi =   55 m | θo =  55.58 m | f =  55.67 m | e =  -0.67 m | P = -0.13 | D = -0.04 | u = -0.17 | tono = 1507 Hz | θd = 0.10 m/s | pulsos = 0 | Advertencia sonora
-
-Errores medios (e = θi − θo, posicion real):
-  Equilibrio                       120-200 s:  -0.55 m
-  Perturbacion (θd = 0,25 m/s)     230-260 s:  -0.90 m
-  Reequilibrio                     290-330 s:  -0.68 m
-  Nuevo equilibrio (limite 60 m)   440-520 s:  -0.89 m
-  Susto: posicion maxima 79.37 m (limite 80 m)
-  Cambio de limite: el animal queda dentro de 56 m (1 m dentro de θi = 55 m) desde t = 405.0 s
-  Pulsos en todo el escenario: 0; escapes: 0
-
-8_pulso | t =   51.6 s | limite =   80 m | θi =   75 m | θo =  81.79 m | f =  82.80 m | e =  -7.80 m | P = -1.56 | D = -0.06 | u = -1.00 | tono = 4000 Hz | θd = 0.30 m/s | pulsos = 1 | PULSO 1/3
-9_escape | t =   77.0 s | limite =   80 m | θi =   75 m | θo =  80.63 m | f =  81.59 m | e =  -6.59 m | P =  0.00 | D =  0.00 | u =  0.00 | tono =    0 Hz | θd = 0.30 m/s | pulsos = 3 | ESCAPE (estimulos off, alerta)
-  Caso extremo: pulsos = 3, alertas de escape = 1
-  t=  60.0 s | θi= 75.0 m | θo= 81.02 m | f= 80.34 m | e= -5.34 m | P=-1.07 D=-0.18 u=-1.00 (4000 Hz) | θd=0.30 m/s | PULSO 2/3
-  t=  74.0 s | θi= 75.0 m | θo= 81.05 m | f= 81.96 m | e= -6.96 m | P=-1.39 D=-0.13 u=-1.00 (4000 Hz) | θd=0.30 m/s | PULSO 3/3
-  t=  75.0 s | θi= 75.0 m | θo= 81.15 m | f= 81.67 m | e= -6.67 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.30 m/s | ESCAPE (estimulos off, alerta)
-  t=  76.0 s | θi= 75.0 m | θo= 80.96 m | f= 81.60 m | e= -6.60 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.30 m/s | ESCAPE (estimulos off, alerta)
-  t=  77.0 s | θi= 75.0 m | θo= 80.60 m | f= 81.06 m | e= -6.06 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.30 m/s | ESCAPE (estimulos off, alerta)
-  t=  78.0 s | θi= 75.0 m | θo= 80.34 m | f= 80.53 m | e= -5.53 m | P= 0.00 D= 0.00 u= 0.00 (   0 Hz) | θd=0.30 m/s | ESCAPE (estimulos off, alerta)
+1_transitorio | t =  66.0 s | X_lím = 80 m | θ_i = 75 m | θ_o = 74.76 m | f = 76.03 m | e = -1.03 m | P = -0.21 | D = 0.00 | u = -0.21 | tono = 1616 Hz | θ_d = 0.10 m/s | pulsos = 0 | Advertencia sonora
+2_equilibrio | t = 198.6 s | X_lím = 80 m | θ_i = 75 m | θ_o = 76.05 m | f = 76.51 m | e = -1.51 m | P = -0.30 | D = -0.03 | u = -0.33 | tono = 1983 Hz | θ_d = 0.10 m/s | pulsos = 0 | Advertencia sonora
+3_perturbacion | t = 250.0 s | X_lím = 80 m | θ_i = 75 m | θ_o = 76.48 m | f = 76.75 m | e = -1.75 m | P = -0.35 | D = 0.00 | u = -0.35 | tono = 2048 Hz | θ_d = 0.25 m/s | pulsos = 0 | Advertencia sonora
+4_reequilibrio | t = 320.0 s | X_lím = 80 m | θ_i = 75 m | θ_o = 76.09 m | f = 76.08 m | e = -1.08 m | P = -0.22 | D = 0.00 | u = -0.22 | tono = 1648 Hz | θ_d = 0.10 m/s | pulsos = 0 | Advertencia sonora
+5_susto | t = 334.0 s | X_lím = 80 m | θ_i = 75 m | θ_o = 78.99 m | f = 76.79 m | e = -1.79 m | P = -0.36 | D = -0.40 | u = -0.76 | tono = 3269 Hz | θ_d = 1.10 m/s | pulsos = 0 | Advertencia sonora
+6_cambio_limite | t = 395.0 s | X_lím = 60 m | θ_i = 55 m | θ_o = 62.69 m | f = 65.20 m | e = -10.20 m | P = -2.04 | D = 0.00 | u = -1.00 | tono = 4000 Hz | θ_d = 0.10 m/s | pulsos = 0 | Zona de pulso (tono máx.)
+7_nuevo_equilibrio | t = 500.8 s | X_lím = 60 m | θ_i = 55 m | θ_o = 56.54 m | f = 56.10 m | e = -1.10 m | P = -0.22 | D = -0.03 | u = -0.25 | tono = 1744 Hz | θ_d = 0.10 m/s | pulsos = 0 | Advertencia sonora
+8_pulso | t =  53.0 s | X_lím = 80 m | θ_i = 75 m | θ_o = 81.21 m | f = 81.66 m | e = -6.66 m | P = -1.33 | D = -0.07 | u = -1.00 | tono = 4000 Hz | θ_d = 0.30 m/s | pulsos = 1 | PULSO 1/3
+9_escape | t =  80.5 s | X_lím = 80 m | θ_i = 75 m | θ_o = 80.78 m | f = 81.46 m | e = -6.46 m | P = 0.00 | D = 0.00 | u = 0.00 | tono = 0 Hz | θ_d = 0.30 m/s | pulsos = 3 | ESCAPE (estímulos off, alerta)

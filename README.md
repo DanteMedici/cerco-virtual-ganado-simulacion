@@ -1,102 +1,61 @@
-# Cerco virtual para ganado: simulación del sistema de control
+# Cerco virtual para ganado — Simulador web de control en lazo cerrado
 
-Trabajo Final Integrador de **Teoría de Control** (UTN FRBA, comisión K-4572, prof. Omar Civale).
-Integrantes: Medici Dante (213.878-5) y Escobar Karlene (203.589-3)
+Trabajo Final Integrador de **Teoría de Control / Tecnologías para la Automatización** (UTN FRBA, comisión K-4572, prof. Omar Civale).  
+**Autores:** Medici Dante (213.878-5) y Escobar Karlene (203.589-3).
 
+Aplicación web interactiva en **HTML, CSS y JavaScript puro** (sin dependencias ni instalaciones) que simula en tiempo real el lazo cerrado de un collar de cerco virtual para ganado, con diorama isométrico 3D en pixel-art, las 6 señales del lazo, análisis de umbral de falla, plano complejo *s*, entorno físico y exportación profesional de datos e imágenes.
 
-Este repositorio tiene el programa que simula y verifica en tiempo real el sistema de control de lazo cerrado de un collar de cerco virtual para ganado. También tiene el programa con los cálculos del informe (funciones de transferencia, respuesta, error y estabilidad).
+---
 
-## Qué se necesita para ejecutarlo
+## Cómo ejecutarlo
 
-- **Python 3.9 o superior** ([python.org](https://www.python.org/downloads/)). En Windows, al instalarlo, tildar **"Add Python to PATH"**.
-- Las bibliotecas **numpy**, **matplotlib** y **scipy** (scipy solo la usa `analisis_control.py`).
+1. Abrir directamente [`index.html`](index.html) en cualquier navegador moderno (Chrome, Edge, Firefox, Safari) haciendo doble clic.
+2. También está listo para publicarse directamente en **GitHub Pages** desde la rama principal.
 
-Para instalar las bibliotecas, abrir una terminal en la carpeta del repositorio y ejecutar:
+---
 
-```bash
-pip install -r requirements.txt
-```
+## Modelo de control simulado
 
-Si `pip` no se reconoce en Windows: `py -m pip install -r requirements.txt`.
+Respeta exactamente la nomenclatura y ecuaciones del informe:
 
-## Modelo que se simula
+- **Límite virtual y referencia:** $X_{\text{lím}} \in [30, 100]\text{ m}$, señal de entrada $\theta_i = X_{\text{lím}} - 5\text{ m}$.
+- **Realimentación GNSS ($f = H \cdot \theta_o$):** receptor u-blox NEO-6M con exactitud radial $\text{CEP} = 2{,}5\text{ m}$, $\sigma_v = 0{,}1\text{ m/s}$ y filtro $\alpha\text{-}\beta$ ($\alpha = 0{,}3$).
+- **Muestreo adaptativo por zonas ($T$):** $T = 1{,}0\text{ s}$ en zona segura ($e \ge 0\text{ m}$) y $T = 0{,}25\text{ s}$ dentro de la banda ($e < 0\text{ m}$). Su conmutación obedece exclusivamente a la proximidad/zona del lazo, nunca a batería ni clima.
+- **Señal de error:** $e = \theta_i - f$
+  - $e \ge 0\text{ m}$: **Zona segura** (sin actuación).
+  - $-5\text{ m} < e < 0\text{ m}$: **Banda de advertencia sonora** (tono gradual).
+  - $e \le -5\text{ m}$: **Zona de pulso** (habilita pulso solo si el animal sigue avanzando hacia afuera, $de/dt < 0$).
+  - **Falla del sistema (error inadmisible / pérdida de contención):** se registra únicamente al entrar en modo **`ESCAPE`** (3 pulsos sin retorno) o al cruzar el límite sin realimentación en **lazo abierto**.
+- **Controlador PD por zonas:** $u = \text{clip}(K_p \cdot e + K_d \cdot \min(de/dt, 0), -1, 0)$ con $K_p = 0{,}2\text{ m}^{-1}$ y $K_d = 0{,}5\text{ s/m}$; tono del buzzer $f_{\text{tono}} = 1000 + 3000|u|\text{ Hz}$.
+- **Protocolo de pulsos y `ESCAPE`:** pulso ($\le 0{,}2\text{ J}$) tras confirmación 2 de 3 con $e \le -5\text{ m}$, 3 s a tono máximo y avance hacia afuera; período refractario de 2 s; tras 3 pulsos sin respuesta pasa a modo **`ESCAPE`** (estímulos apagados y alerta al productor), rearmándose al volver 1 m dentro del potrero.
+- **Proceso (animal):** $\tau \cdot \frac{dv}{dt} + v = K \cdot u + \theta_d$ con $\tau = 2{,}0\text{ s}$, $K = 1{,}0\text{ m/s}$ y paso fijo de integración `DT = 0,05 s`.
 
-- Error: **e = θi − f**, con θi = límite − 5 m y f = la coordenada de mayor magnitud medida por el receptor GNSS.
-- Proceso (animal): **τ·dv/dt + v = K·u + θd**, con τ = 2 s y K = 1 m/s.
-- Controlador PD por zonas: **u = Kp·e + Kd·de/dt**, con Kp = 0,2 m⁻¹ y Kd = 0,5 s/m, saturado entre −1 y 0. Sólo actúa cuando e < 0.
-- Muestreo cada 1 s fuera de la banda y cada 0,25 s dentro de ella.
-- Pulso (≤ 0,2 J): con e ≤ −5 m confirmado en 2 de 3 mediciones, tono al máximo durante 3 s y el animal sigue avanzando; 2 s entre pulsos; después de 3 pulsos pasa a modo escape y se rearma al volver 1 m dentro del potrero.
+---
 
-## Cómo ejecutar las simulaciones
+## Funcionalidades principales
 
-| Comando | Qué hace |
+- **Vista del potrero (`Rotar 90°`):** terreno en bloque recortado, zonas diferenciadas en el suelo (segura, banda de 5 m y exterior), geovalla GPS proyectada a ras del suelo en $X_{\text{lím}}$ (sin vallado físico), enlace satelital GNSS activo vs. desconectado según el modo de lazo, bovino articulado con collar solar y LED de estado, ondas sonoras, pulso eléctrico, marcador GNSS + círculo CEP y trayectoria.
+- **Tablero de las 6 señales en tiempo real:** $\theta_i$ (con $X_{\text{lím}}$), $\theta_o$, $f$, $e = \theta_i - f$, $u$ (con $u_P$, $u_D$ y pulsos) y $\theta_d$.
+- **Control de tiempos y presets del TFI:** pausa/reanudar, velocidades **×1 / ×2 / ×5 / ×10**, modo **Lazo cerrado / Lazo abierto** y presets en 1 clic (*Ideales*, *Escenario Fig. 6*, *Pulsos y ESCAPE*, *$K_p$ alto con retardo*, *Lazo abierto*).
+- **Controles de perturbación ($\theta_d$) y susto:** sliders en vivo de amplitud y duración para pasto exterior y corridas, más parámetros $X_{\text{lím}}$, `CEP`, $K_p$, $K_d$, $K$ y $\tau$.
+- **Análisis en 4 pestañas:**
+  1. **Umbral de falla:** evaluación instantánea del evento configurado, mapa interactivo (velocidad vs. duración) y tabla comparativa con botón *Probar*.
+  2. **Estabilidad (Plano *s*):** polos P vs. PD en vivo, $\zeta$, $M_p$, $t_s$ y $K_{p,\text{crít}}$ con retardo de muestreo GNSS.
+  3. **Entorno e IoT:** clima (*Soleado / Nublado / Lluvia*), arboleda con obstrucción GNSS (multiplicador de `CEP` parametrizable), efecto manada sin collar, balance solar/batería Li-ion y umbral de degradación (etiquetados como *supuestos del simulador* y ajustables en vivo), más separación OT (Capas 1–3, $T$ solo por zona) vs. IT (Capas 4–6 con latencia de 8,1–9,4 min).
+  4. **Exportar y Log:** exportación directa a **CSV** (Excel UTF-8), **PNG** del potrero 3D, **Reporte PNG 1600×1250** de las 6 señales, mapa de umbral PNG y bitácora en **TXT / JSON**.
+- **Audio opcional del buzzer (Web Audio API):** silenciado por defecto; sintetiza en vivo $f_{\text{tono}} \in [1000, 4000]\text{ Hz}$.
+
+---
+
+## Estructura del repositorio
+
+| Ruta | Contenido |
 |---|---|
-| `python simulador_cerco_virtual.py` | Abre el **tablero de control en tiempo real** |
-| `python simulador_cerco_virtual.py --liviano` | Igual, para computadoras lentas: dibuja menos cuadros por segundo y deja más procesador libre para los controles |
-| `python simulador_cerco_virtual.py --exportar` | Corre sin ventana el escenario *equilibrio → perturbación → vuelta al equilibrio*, guarda los gráficos en `figuras/` y el registro del tablero en `figuras/tablero_log.txt` |
-| `python escenario_tp.py` | Corre el escenario completo del informe (equilibrio, perturbación, susto, cambio de límite y un caso extremo con pulsos) y guarda una captura del tablero en cada momento clave en `figuras/escenario/`, junto con un resumen de valores |
-| `python pruebas.py` | Corre 32 pruebas automáticas (ley de control, zonas, muestreo, pulsos, resultados teóricos, rendimiento y consola) y muestra cuáles pasan. Tarda 2 a 4 minutos |
-| `python analisis_control.py` | Calcula las funciones de transferencia, los polos, la respuesta, el error en estado estable, la tabla de Routh y el efecto del retardo del receptor GNSS, y guarda los gráficos en `figuras/` |
-
-En Mac o Linux usar `python3` en lugar de `python`; en Windows, si `python` no se reconoce, usar `py`.
-
-## El tablero de control
-
-A la izquierda está el potrero visto desde arriba: el límite virtual (rojo), la banda de advertencia de 5 m (naranja), la aguada, la pastura que atrae al animal, el animal y su posición medida por el receptor GNSS.
-
-A la derecha están las **6 señales del lazo**, que se actualizan en tiempo real:
-
-1. **Señal de entrada θi:** el valor de referencia (inicio de la banda de advertencia, 5 m antes del límite).
-2. **Señal de salida θo:** la posición real del animal (variable controlada).
-3. **Señal de realimentación f:** la posición que mide el receptor GNSS, con su error de medición y filtrada.
-4. **Señal de error e = θi − f:** positiva o nula en la zona segura y negativa cuando el animal entra en la banda (metros que se adentró, con signo menos).
-5. **Controlador u = Kp·e + Kd·de/dt:** la línea naranja es la acción de control total (entre −1 y 0); su valor absoluto |u| define el tono del buzzer (f_tono = 1000 + 3000·|u|, de 1 a 4 kHz). Además se dibujan por separado sus dos términos:
-   - **Proporcional Kp·e** (azul, a trazos): crece a medida que el animal se adentra en la banda.
-   - **Derivativo Kd·de/dt** (rojo, punteado): aparece cuando el animal se acerca rápido al límite y adelanta la acción, por ejemplo durante un susto. Si el animal está quieto o se aleja, vale 0.
-
-   Los triángulos rojos son los pulsos. Debajo de los gráficos se muestra el cálculo en el instante actual, por ejemplo `u = Kp·e + Kd·de/dt = −0,52 + −0,36 -> u = −0,88`.
-6. **Perturbación θd:** la atracción del pasto y los sustos.
-
-Además, la consola muestra una línea por segundo con los valores de las señales.
-
-El tablero es *responsive*: al abrirse ocupa casi toda la pantalla, y si se agranda o achica la ventana, las letras y los marcadores se ajustan al nuevo tamaño. Para que no se trabe, en cada cuadro sólo se redibujan las curvas y los textos que cambian.
-
-### Controles
-
-**Deslizadores:**
-- Límite.
-- Ruido del receptor GNSS (CEP).
-- **Kp** y **Kd**, las ganancias del controlador proporcional-derivativo.
-- Atracción del pasto.
-- Respuesta del animal: menos de 1 es un animal habituado y más de 1, uno más reactivo.
-
-**Botones:**
-- **Pausa** y **Reiniciar**. En pausa, el botón se pone verde y dice *Seguir*.
-- **Mover cerco (−20 m):** cambia la referencia en escalón, como si el productor achicara el potrero desde la app.
-- **Perturb. pasto ON/OFF:** hace que la pastura exterior sea más atractiva (+0,15 m/s). Cuando está activada, el botón se pone verde y dice *ON*.
-- **Asustar (5 s):** el animal corre hacia afuera sin responder a los estímulos. Mientras dura, el texto de estado muestra la cuenta regresiva del susto.
-
-### Prueba sugerida: equilibrio → perturbación → vuelta al equilibrio
-
-1. Dejar correr la simulación hasta que el animal llegue a la banda y se estabilice cerca de su inicio (equilibrio).
-2. Presionar **Perturbación pasto ON/OFF**: el error se vuelve más negativo, |u| aumenta y el animal se estabiliza un poco más adentro de la banda.
-3. Volver a presionar el botón: el sistema vuelve al equilibrio anterior.
-4. Probar **Asustar** (se ve cómo el término derivativo reacciona a la corrida), **Mover cerco** y subir **Kp** (con valores altos aparecen oscilaciones por el retardo de medición).
-
-## Archivos
-
-| Archivo | Contenido |
-|---|---|
-| `simulador_cerco_virtual.py` | Simulación en tiempo real y tablero de control |
-| `escenario_tp.py` | Escenario del informe con capturas por evento |
-| `pruebas.py` | Pruebas automáticas de la simulación |
-| `analisis_control.py` | Cálculos del informe |
-| `figuras/` | Gráficos y registro completo del tablero |
-| `requirements.txt` | Bibliotecas necesarias |
-
-## Parámetros del modelo
-
-El código marca cada parámetro según su origen:
-- **DATO:** sale de una fuente citada en el informe, como la hoja de datos del receptor GNSS u-blox NEO-6M o el manual de Nofence.
-- **DISEÑO:** es una decisión del equipo.
-- **SUPUESTO:** es un supuesto de modelado y no una medición, como la constante de tiempo del animal τ = 2 s.
+| `index.html` | Interfaz principal del tablero y pestañas analíticas |
+| `styles.css` | Estilos responsivos y tipografía técnica |
+| `js/modelo.js` | Modelo matemático del lazo, presets, estabilidad y umbral de falla |
+| `js/renderer3d.js` | Motor de diorama isométrico 3D en pixel-art |
+| `js/graficos.js` | Gráficos en Canvas 2D de las 6 señales, mapa de umbral y plano *s* |
+| `js/audio_export.js` | Sintetizador Web Audio del buzzer y exportadores CSV / PNG / TXT / JSON |
+| `js/app.js` | Bucle de tiempo fijo (`DT = 0,05 s`) y enlace de controles |
+| `figuras/` | Figuras del informe |

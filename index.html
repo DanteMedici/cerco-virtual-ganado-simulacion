@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Cerco Virtual — Teoría de Control (UTN FRBA)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- BARRA SUPERIOR DE INSTRUMENTACION -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <h1>Cerco virtual para ganado</h1>
+        <p class="subtitle">Lazo cerrado PD por zonas · τ·dv/dt + v = K·u + θ<sub>d</sub> · e = θ<sub>i</sub> − f</p>
+      </div>
+
+      <div class="topbar-status">
+        <div class="status-pill" id="pill-franja" data-franja="segura">
+          <span class="dot"></span>
+          <span id="lbl-franja">Zona segura (e ≥ 0 m)</span>
+        </div>
+
+        <div class="failure-indicator" id="indicador-falla" data-estado="ok">
+          <span class="failure-lamp"></span>
+          <div class="failure-text">
+            <strong id="lbl-falla-titulo">Contención OK</strong>
+            <span id="lbl-falla-detalle">Pulsos: 0/3 · Sin falla</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="speed-group" role="group" aria-label="Velocidad de simulación">
+          <button type="button" class="btn-speed active" data-speed="1">×1</button>
+          <button type="button" class="btn-speed" data-speed="2">×2</button>
+          <button type="button" class="btn-speed" data-speed="5">×5</button>
+          <button type="button" class="btn-speed" data-speed="10">×10</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-pausa">Pausar</button>
+        <button type="button" class="btn" id="btn-audio" title="Reproduce por tus parlantes el tono del buzzer (1 a 4 kHz); no desactiva el collar">Audio: OFF</button>
+        <div class="loop-group" role="group" aria-label="Modo del lazo de control">
+          <button type="button" class="btn-loop active" data-lazo="cerrado" title="Lazo cerrado PD con realimentación GNSS f">Lazo cerrado</button>
+          <button type="button" class="btn-loop" data-lazo="abierto" title="Lazo abierto: desconecta la realimentación f y anula u (Fig. 4)">Lazo abierto</button>
+        </div>
+        <button type="button" class="btn" id="btn-cerca-borde" title="Ubica al animal a 70 m para probar eventos rápidamente">Ubicar 70 m</button>
+        <button type="button" class="btn" id="btn-mover-cerco">Mover cerco (−20 m)</button>
+        <button type="button" class="btn" id="btn-reiniciar">Reiniciar</button>
+      </div>
+    </header>
+
+    <!-- BARRA COMPACTA DE ESCENARIOS DEL INFORME (PRESETS TFI) -->
+    <div class="preset-bar">
+      <span class="preset-label">Escenarios TFI:</span>
+      <div class="preset-buttons">
+        <button type="button" class="btn-preset active" data-preset="ideal">Ideales (base)</button>
+        <button type="button" class="btn-preset" data-preset="escenario_tfi">Escenario Fig. 6</button>
+        <button type="button" class="btn-preset" data-preset="caso_extremo">Pulsos y ESCAPE (Tabla 7)</button>
+        <button type="button" class="btn-preset" data-preset="kp_alto">K<sub>p</sub> alto + retardo (Fig. 5)</button>
+        <button type="button" class="btn-preset" data-preset="lazo_abierto">Lazo abierto (Fig. 4)</button>
+      </div>
+      <span class="preset-info" id="lbl-preset-info">Campo abierto, soleado, lazo cerrado PD (condiciones ideales).</span>
+    </div>
+
+    <!-- FILA PRINCIPAL: VISTA PSEUDO-3D + LECTURAS Y 6 SENALES -->
+    <main class="main-grid">
+      <!-- COLUMNA IZQUIERDA: POTRERO ISOMETRICO 3D PIXEL-ART -->
+      <section class="panel panel-paddock">
+        <div class="panel-head">
+          <div>
+            <h2>Potrero</h2>
+            <span class="panel-meta" id="lbl-entorno-meta">Campo abierto · Soleado · CEP efectivo = 2.5 m · Batería 100%</span>
+          </div>
+          <div class="clock-readout">
+            <span>t = <strong id="val-t">0.0 s</strong></span>
+            <span title="T conmuta exclusivamente por proximidad/zona del lazo (1,0 s si e ≥ 0 m; 0,25 s si e < 0 m), no por batería ni clima">T (por zona) = <strong id="val-T">1.00 s</strong></span>
+            <button type="button" class="btn-mini" id="btn-rotar-camara" title="Rotar vista 90°">Rotar 90°</button>
+          </div>
+        </div>
+
+        <div class="paddock-stage">
+          <canvas id="canvas-3d" aria-label="Vista del potrero y el animal"></canvas>
+          <div class="falla-banner hidden" id="banner-falla" role="alert">
+            <strong>ALERTA DE FALLA — PÉRDIDA DE CONTENCIÓN</strong>
+            <span id="banner-falla-msg"></span>
+          </div>
+        </div>
+
+        <div class="paddock-legend">
+          <span><i class="swatch swatch-safe"></i> Zona segura (e ≥ 0)</span>
+          <span><i class="swatch swatch-band"></i> Banda sonora (−5 &lt; e &lt; 0)</span>
+          <span><i class="swatch swatch-limit"></i> Límite virtual X<sub>lím</sub> (e ≤ −5)</span>
+          <span><i class="swatch swatch-gnss"></i> Medición GNSS (f) + CEP</span>
+          <span><i class="swatch swatch-trail"></i> Trayectoria θ<sub>o</sub></span>
+        </div>
+      </section>
+
+      <!-- COLUMNA DERECHA: LECTURAS CLAVE + 6 GRAFICOS -->
+      <section class="panel panel-telemetry">
+        <div class="panel-head">
+          <h2>Señales del lazo</h2>
+          <div class="stimulus-summary" id="lbl-estimulo">Estado: Zona segura · Buzzer 0 Hz</div>
+        </div>
+
+        <div class="loop-chain" id="loop-chain" data-modo="cerrado">
+          <span class="chain-badge" id="chain-badge">LAZO CERRADO</span>
+          <span class="chain-flow" id="chain-flow">θ<sub>i</sub> → e → PD (u) → θ<sub>o</sub> <strong>↩ f (GNSS activo)</strong></span>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi">
+            <span class="kpi-name">θ<sub>i</sub> (entrada)</span>
+            <strong class="kpi-val" id="val-theta-i">75.0 m</strong>
+            <span class="kpi-sub">X<sub>lím</sub> = <em id="val-xlim-kpi">80.0</em> m</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-name">θ<sub>o</sub> (salida real)</span>
+            <strong class="kpi-val" id="val-theta-o">40.00 m</strong>
+            <span class="kpi-sub">d<sub>borde</sub> = <em id="val-dborde">-40.0</em> m</span>
+          </div>
+          <div class="kpi" id="kpi-f">
+            <span class="kpi-name" id="lbl-kpi-f-name">f (realim. GNSS)</span>
+            <strong class="kpi-val" id="val-f">40.00 m</strong>
+            <span class="kpi-sub">CEP<sub>ef</sub>=<em id="val-cep-kpi">2.5</em> m</span>
+          </div>
+          <div class="kpi" id="kpi-error">
+            <span class="kpi-name">e = θ<sub>i</sub> − f</span>
+            <strong class="kpi-val" id="val-e">+35.00 m</strong>
+            <span class="kpi-sub">e<sub>real</sub> = <em id="val-ereal">+35.0</em> m</span>
+          </div>
+          <div class="kpi" id="kpi-u">
+            <span class="kpi-name" id="lbl-kpi-u-name">u (control PD)</span>
+            <strong class="kpi-val" id="val-u">0.00</strong>
+            <span class="kpi-sub">P:<em id="val-up">0.00</em> D:<em id="val-ud">0.00</em> · <em id="val-hz">0</em> Hz</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-name">θ<sub>d</sub> (perturbación)</span>
+            <strong class="kpi-val" id="val-theta-d">0.10 m/s</strong>
+            <span class="kpi-sub">Pulsos: <em id="val-pulsos">0/3</em> (tot <em id="val-pulsos-tot">0</em>)</span>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-title"><span>1) Entrada θ<sub>i</sub> [m]</span><span class="chart-hint">y X<sub>lím</sub> (trazos)</span></div>
+            <canvas id="chart-0"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title"><span>2) Salida real θ<sub>o</sub> [m]</span><span class="chart-hint">banda sombreada</span></div>
+            <canvas id="chart-1"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title"><span>3) Realimentación f [m]</span><span class="chart-hint">GNSS filtrado</span></div>
+            <canvas id="chart-2"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title"><span>4) Error e = θ<sub>i</sub> − f [m]</span><span class="chart-hint">0 m seguro · −5 m falla</span></div>
+            <canvas id="chart-3"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title"><span>5) Controlador u = K<sub>p</sub>·e + K<sub>d</sub>·de/dt</span><span class="chart-hint">P azul · D rojo · ▼ pulso</span></div>
+            <canvas id="chart-4"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title"><span>6) Perturbación θ<sub>d</sub> [m/s]</span><span class="chart-hint">trazos = θ<sub>d,crít</sub></span></div>
+            <canvas id="chart-5"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FILA INFERIOR: CONTROLES EN VIVO + PANEL ANALITICO POR PESTANAS -->
+    <section class="bottom-grid">
+      <!-- CONTROLES -->
+      <section class="panel panel-controls">
+        <div class="panel-head">
+          <h2>Controles</h2>
+          <span class="panel-meta">τ = <strong id="lbl-tau-head">2.0 s</strong> · K = <strong id="lbl-k-head">1.00 m/s</strong> · K<sub>p</sub> = <strong id="lbl-kp-head">0.20</strong> · K<sub>d</sub> = <strong id="lbl-kd-head">0.50</strong></span>
+        </div>
+
+        <div class="controls-columns">
+          <!-- GRUPO 1: PERTURBACION θ_d -->
+          <div class="control-group">
+            <h3>Perturbación θ<sub>d</sub></h3>
+            <label class="slider-row">
+              <span>θ<sub>d</sub> base [m/s]</span>
+              <input type="range" id="sl-td-base" min="0" max="0.5" step="0.01" value="0.10" />
+              <output id="out-td-base">0.10</output>
+            </label>
+            <label class="slider-row">
+              <span>Amplitud extra Δθ<sub>d</sub> [m/s]</span>
+              <input type="range" id="sl-pert-amp" min="0.05" max="1.30" step="0.05" value="0.15" />
+              <output id="out-pert-amp">0.15</output>
+            </label>
+            <label class="slider-row">
+              <span>Duración evento [s]</span>
+              <input type="range" id="sl-pert-dur" min="5" max="120" step="5" value="60" />
+              <output id="out-pert-dur">60 s</output>
+            </label>
+            <div class="btn-row">
+              <button type="button" class="btn btn-accent-green" id="btn-pert-trigger">Aplicar Δθ<sub>d</sub></button>
+              <button type="button" class="btn" id="btn-pert-toggle">Fija: OFF</button>
+              <button type="button" class="btn btn-ghost" id="btn-pert-stop">Detener</button>
+            </div>
+            <div class="event-status" id="status-pert">Inactiva (solo θ<sub>d</sub> base = 0.10 m/s)</div>
+          </div>
+
+          <!-- GRUPO 2: SUSTO / CORRIDA -->
+          <div class="control-group">
+            <h3>Susto / corrida</h3>
+            <label class="slider-row">
+              <span>Velocidad corrida [m/s]</span>
+              <input type="range" id="sl-susto-vel" min="0.4" max="2.6" step="0.05" value="1.00" />
+              <output id="out-susto-vel">1.00</output>
+            </label>
+            <label class="slider-row">
+              <span>Duración susto [s]</span>
+              <input type="range" id="sl-susto-dur" min="1.0" max="15.0" step="0.1" value="5.0" />
+              <output id="out-susto-dur">5.0 s</output>
+            </label>
+            <div class="btn-row">
+              <button type="button" class="btn btn-danger" id="btn-susto-trigger">Disparar susto</button>
+              <button type="button" class="btn btn-ghost" id="btn-susto-stop">Cancelar</button>
+            </div>
+            <div class="event-status" id="status-susto">En reposo · en pánico ignora estímulos</div>
+          </div>
+
+          <!-- GRUPO 3: PARAMETROS DEL LAZO Y PROCESO -->
+          <div class="control-group">
+            <h3>Parámetros</h3>
+            <label class="slider-row">
+              <span>Límite X<sub>lím</sub> [m]</span>
+              <input type="range" id="sl-xlim" min="30" max="100" step="1" value="80" />
+              <output id="out-xlim">80 m</output>
+            </label>
+            <label class="slider-row">
+              <span>Ruido GNSS CEP [m]</span>
+              <input type="range" id="sl-cep" min="0" max="10" step="0.1" value="2.5" />
+              <output id="out-cep">2.5 m</output>
+            </label>
+            <label class="slider-row">
+              <span>Ganancia K<sub>p</sub> [1/m]</span>
+              <input type="range" id="sl-kp" min="0.02" max="1.5" step="0.02" value="0.20" />
+              <output id="out-kp">0.20</output>
+            </label>
+            <label class="slider-row">
+              <span>Ganancia K<sub>d</sub> [s/m]</span>
+              <input type="range" id="sl-kd" min="0" max="2.0" step="0.05" value="0.50" />
+              <output id="out-kd">0.50</output>
+            </label>
+            <label class="slider-row">
+              <span>Ganancia animal K [m/s]</span>
+              <input type="range" id="sl-k" min="0.05" max="2.0" step="0.05" value="1.00" />
+              <output id="out-k">1.00</output>
+            </label>
+            <label class="slider-row">
+              <span>Constante de tiempo τ [s]</span>
+              <input type="range" id="sl-tau" min="0.5" max="5.0" step="0.1" value="2.0" />
+              <output id="out-tau">2.0 s</output>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL DERECHO CON 4 PESTANAS LIMPIAS -->
+      <section class="panel panel-tabs">
+        <div class="tabs-header" role="tablist">
+          <button type="button" class="tab-btn active" role="tab" data-tab="umbral">Umbral de falla</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="estabilidad">Estabilidad (Plano s)</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="entorno">Entorno e IoT</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="exportar">Exportar y Log</button>
+          <span class="eq-badge" id="badge-ess">e<sub>ss,base</sub> = −0.50 m · θ<sub>d,crít</sub> = 1.00 m/s</span>
+        </div>
+
+        <!-- TAB 1: UMBRAL DE FALLA -->
+        <div class="tab-pane active" id="tab-umbral">
+          <div class="failure-eval-cards">
+            <div class="eval-card" id="eval-susto-card">
+              <div class="eval-head">
+                <span>Escenario de susto configurado</span>
+                <strong class="eval-tag" id="eval-susto-tag">Contiene</strong>
+              </div>
+              <p id="eval-susto-desc">—</p>
+            </div>
+            <div class="eval-card" id="eval-pert-card">
+              <div class="eval-head">
+                <span>Perturbación θ<sub>d</sub> configurada</span>
+                <strong class="eval-tag" id="eval-pert-tag">Contiene</strong>
+              </div>
+              <p id="eval-pert-desc">—</p>
+            </div>
+          </div>
+
+          <div class="failure-body">
+            <div class="failure-map-wrap">
+              <div class="chart-title">Frontera de falla por susto (velocidad vs. duración)</div>
+              <canvas id="canvas-umbral" aria-label="Gráfico de frontera de falla"></canvas>
+            </div>
+
+            <div class="failure-tables">
+              <h3>Escenarios de susto</h3>
+              <table class="data-table">
+                <thead>
+                  <tr><th>Corrida</th><th>Duración crítica</th><th>Cruce sost.</th><th>Acción</th></tr>
+                </thead>
+                <tbody id="tbody-susto"></tbody>
+              </table>
+
+              <h3>Perturbación θ<sub>d</sub> (60 s)</h3>
+              <table class="data-table">
+                <thead>
+                  <tr><th>θ<sub>d</sub> total</th><th>e<sub>ss</sub> teórico</th><th>Tiempo falla</th><th>Acción</th></tr>
+                </thead>
+                <tbody id="tbody-pert"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: ESTABILIDAD Y PLANO s (Tablas 3, 4 y 6) -->
+        <div class="tab-pane" id="tab-estabilidad">
+          <div class="stability-grid">
+            <div class="splane-wrap">
+              <div class="chart-title">Polos de transferencia global en el plano s (Fig. 3)</div>
+              <canvas id="canvas-splane" aria-label="Plano complejo s con polos P y PD"></canvas>
+            </div>
+            <div class="stability-metrics">
+              <div class="metric-box">
+                <span class="metric-lbl">Ecuación característica (τs² + (1+K·K<sub>d</sub>)s + K·K<sub>p</sub> = 0)</span>
+                <strong class="metric-mono" id="lbl-ec-carac">2.0s² + 1.50s + 0.20 = 0</strong>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr><th>Métrica</th><th>Control P (K<sub>d</sub>=0)</th><th>Control PD actual</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Polos s<sub>1</sub>, s<sub>2</sub></td><td id="st-polos-p">—</td><td id="st-polos-pd">—</td></tr>
+                  <tr><td>Amortiguamiento ζ</td><td id="st-zeta-p">—</td><td id="st-zeta-pd">—</td></tr>
+                  <tr><td>Sobreimpulso M<sub>p</sub></td><td id="st-mp-p">—</td><td id="st-mp-pd">—</td></tr>
+                  <tr><td>Establecimiento t<sub>s</sub></td><td id="st-ts-p">—</td><td id="st-ts-pd">—</td></tr>
+                </tbody>
+              </table>
+              <div class="metric-box" id="box-retardo">
+                <span class="metric-lbl">Estabilidad con retardo de muestreo GNSS (Tabla 6)</span>
+                <div class="metric-mono" id="lbl-kp-crit">T=1 s: K_p,crít ≈ 1.50 m⁻¹ (margen 7.5×) · T=0,25 s: 6.00 m⁻¹</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: ENTORNO, ENERGIA Y CAPAS IoT -->
+        <div class="tab-pane" id="tab-entorno">
+          <div class="env-grid">
+            <div class="control-group">
+              <h3>Entorno</h3>
+              <div class="weather-row">
+                <span>Clima:</span>
+                <div class="speed-group">
+                  <button type="button" class="btn-weather active" data-clima="soleado">Soleado</button>
+                  <button type="button" class="btn-weather" data-clima="nublado">Nublado</button>
+                  <button type="button" class="btn-weather" data-clima="lluvia">Lluvia</button>
+                </div>
+              </div>
+              <label class="check-row">
+                <input type="checkbox" id="chk-arboleda" />
+                <span><strong>Arboleda junto al borde</strong> — obstrucción GNSS en copa (Versluijs et al., 2024)</span>
+              </label>
+              <label class="slider-row slider-compact">
+                <span>Multiplicador CEP arboleda <em class="supuesto-tag">Supuesto del simulador</em></span>
+                <input type="range" id="sl-arb-cep" min="1.5" max="5.0" step="0.1" value="3.0" />
+                <output id="out-arb-cep">×3.0</output>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="chk-manada" />
+                <span><strong>Efecto manada sin collar</strong> — 3 bovinos acompañantes atraen y atenúan respuesta al tono</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="chk-deg-bat" />
+                <span><strong>Degradación interna por batería baja</strong> — atenúa eficacia del actuador (p. 18)</span>
+              </label>
+              <label class="slider-row slider-compact">
+                <span>Umbral degradación batería <em class="supuesto-tag">Supuesto del simulador</em></span>
+                <input type="range" id="sl-bat-umb" min="10" max="50" step="1" value="25" />
+                <output id="out-bat-umb">25%</output>
+              </label>
+              <p class="env-note"><strong>Regla de muestreo T (TFI p. 8):</strong> la conmutación de <strong>T</strong> (1,0 s si e ≥ 0 m / 0,25 s si e &lt; 0 m) obedece exclusivamente a la lógica de proximidad del lazo, nunca a batería ni clima.</p>
+            </div>
+
+            <div class="control-group">
+              <h3>Energía e IoT</h3>
+              <div class="battery-block">
+                <div class="battery-head">
+                  <span>Batería Li-ion · Balance en mW <em class="supuesto-tag">Supuesto del simulador</em></span>
+                  <strong id="lbl-bat-pct">100.0%</strong>
+                </div>
+                <div class="battery-bar"><div class="battery-fill" id="bar-bat" style="width:100%"></div></div>
+                <div class="battery-meta" id="lbl-bat-meta">Solar: +190 mW · Consumo: 60 mW · Balance: +130 mW</div>
+                <div class="power-sliders">
+                  <label class="slider-row slider-compact">
+                    <span>Panel solar soleado [mW]</span>
+                    <input type="range" id="sl-solar-mw" min="50" max="350" step="10" value="190" />
+                    <output id="out-solar-mw">190 mW</output>
+                  </label>
+                  <label class="slider-row slider-compact">
+                    <span>Consumo MCU + GNSS 4 Hz [mW]</span>
+                    <input type="range" id="sl-cons-mw" min="40" max="250" step="4" value="128" />
+                    <output id="out-cons-mw">128 mW</output>
+                  </label>
+                </div>
+              </div>
+
+              <div class="iot-box">
+                <div class="iot-row">
+                  <span class="iot-tag ot">OT · Capas 1–3 (Collar local)</span>
+                  <strong id="lbl-iot-ot">Tiempo real · T = 1.00 s (solo por zona del lazo) · PD + α-β</strong>
+                </div>
+                <div class="iot-row">
+                  <span class="iot-tag it">IT · Capas 4–6 (Nube / App)</span>
+                  <strong id="lbl-iot-it">Diferido (8,1–9,4 min) · Próx. sync en 525 s · Buffer: 0 paq.</strong>
+                </div>
+                <p class="env-note">La latencia a la nube (Harland et al., 2025) es exclusiva de telemetría diferida; no modifica <strong>T</strong> ni el lazo local. Ante <strong>ESCAPE</strong> se envía alerta push inmediata.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: EXPORTAR Y BITACORA -->
+        <div class="tab-pane" id="tab-exportar">
+          <div class="export-bar">
+            <button type="button" class="btn btn-primary" id="btn-exp-csv">Exportar CSV</button>
+            <button type="button" class="btn btn-accent-green" id="btn-exp-reporte">6 señales (PNG)</button>
+            <button type="button" class="btn" id="btn-exp-potrero">Potrero (PNG)</button>
+            <button type="button" class="btn" id="btn-exp-umbral">Umbral (PNG)</button>
+            <button type="button" class="btn" id="btn-exp-log-txt">Log TXT</button>
+            <button type="button" class="btn" id="btn-exp-log-json">Log JSON</button>
+            <span class="export-meta" id="lbl-export-meta">Muestras grabadas: 0</span>
+          </div>
+
+          <div class="log-box">
+            <div class="chart-title">Bitácora de eventos (Capa 4)</div>
+            <div class="log-scroll" id="log-eventos"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <script src="js/modelo.js"></script>
+  <script src="js/renderer3d.js"></script>
+  <script src="js/graficos.js"></script>
+  <script src="js/audio_export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
