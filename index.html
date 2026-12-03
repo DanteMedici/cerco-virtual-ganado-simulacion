@@ -15,7 +15,7 @@
     <header class="topbar">
       <div class="topbar-brand">
         <h1>Cerco virtual para ganado</h1>
-        <p class="subtitle">Lazo cerrado PD por zonas · τ·dv/dt + v = K·u + θ<sub>d</sub> · e = θ<sub>i</sub> − f</p>
+        <p class="subtitle">Lazo cerrado PD por zonas · τ·dv/dt + v = K·u + θ<sub>d</sub> · e = θ<sub>i</sub> − f · nRF52832 + NEO-6M</p>
       </div>
 
       <div class="topbar-status">
@@ -24,11 +24,11 @@
           <span id="lbl-franja">Zona segura (e ≥ 0 m)</span>
         </div>
 
-        <div class="failure-indicator" id="indicador-falla" data-estado="ok">
+        <div class="failure-indicator" id="indicador-estado" data-estado="ok">
           <span class="failure-lamp"></span>
           <div class="failure-text">
-            <strong id="lbl-falla-titulo">Contención OK</strong>
-            <span id="lbl-falla-detalle">Pulsos: 0/3 · Sin falla</span>
+            <strong id="lbl-estado-titulo">Zona segura</strong>
+            <span id="lbl-estado-detalle">Pulsos: 0/3 · Sin actuación</span>
           </div>
         </div>
       </div>
@@ -41,7 +41,7 @@
           <button type="button" class="btn-speed" data-speed="10">×10</button>
         </div>
         <button type="button" class="btn btn-primary" id="btn-pausa">Pausar</button>
-        <button type="button" class="btn" id="btn-audio" title="Reproduce por tus parlantes el tono del buzzer (1 a 4 kHz); no desactiva el collar">Audio: OFF</button>
+        <button type="button" class="btn" id="btn-audio" title="Reproduce el tono PWM del buzzer Same Sky CPT-1495CI-300 (1 a 4 kHz); no desactiva el collar">Audio: OFF</button>
         <div class="loop-group" role="group" aria-label="Modo del lazo de control">
           <button type="button" class="btn-loop active" data-lazo="cerrado" title="Lazo cerrado PD con realimentación GNSS f">Lazo cerrado</button>
           <button type="button" class="btn-loop" data-lazo="abierto" title="Lazo abierto: desconecta la realimentación f y anula u (Fig. 4)">Lazo abierto</button>
@@ -57,7 +57,7 @@
       <span class="preset-label">Escenarios TFI:</span>
       <div class="preset-buttons">
         <button type="button" class="btn-preset active" data-preset="ideal">Ideales (base)</button>
-        <button type="button" class="btn-preset" data-preset="escenario_tfi">Escenario Fig. 6</button>
+        <button type="button" class="btn-preset" data-preset="escenario_tfi">Escenario completo (Fig. 6)</button>
         <button type="button" class="btn-preset" data-preset="caso_extremo">Pulsos y ESCAPE (Tabla 7)</button>
         <button type="button" class="btn-preset" data-preset="kp_alto">K<sub>p</sub> alto + retardo (Fig. 5)</button>
         <button type="button" class="btn-preset" data-preset="lazo_abierto">Lazo abierto (Fig. 4)</button>
@@ -72,11 +72,11 @@
         <div class="panel-head">
           <div>
             <h2>Potrero</h2>
-            <span class="panel-meta" id="lbl-entorno-meta">Campo abierto · Soleado · CEP efectivo = 2.5 m · Batería 100%</span>
+            <span class="panel-meta" id="lbl-entorno-meta">Campo abierto · Soleado · NEO-6M (CEP 2,5 m) · Bat 100% (4,20 V)</span>
           </div>
           <div class="clock-readout">
             <span>t = <strong id="val-t">0.0 s</strong></span>
-            <span title="T conmuta exclusivamente por proximidad/zona del lazo (1,0 s si e ≥ 0 m; 0,25 s si e < 0 m), no por batería ni clima">T (por zona) = <strong id="val-T">1.00 s</strong></span>
+            <span title="T conmuta exclusivamente por zona del lazo (TFI pp. 9 y 27): 1,0 s (1 Hz) si e ≥ 0 m; 0,25 s (4 Hz, dentro del máx. 5 Hz del NEO-6M) si e < 0 m">T (por zona) = <strong id="val-T">1.00 s</strong></span>
             <button type="button" class="btn-mini" id="btn-rotar-camara" title="Rotar vista 90°">Rotar 90°</button>
           </div>
         </div>
@@ -84,7 +84,7 @@
         <div class="paddock-stage">
           <canvas id="canvas-3d" aria-label="Vista del potrero y el animal"></canvas>
           <div class="falla-banner hidden" id="banner-falla" role="alert">
-            <strong>ALERTA DE FALLA — PÉRDIDA DE CONTENCIÓN</strong>
+            <strong>ESCAPE / FALLA — 3 PULSOS SIN RESPUESTA</strong>
             <span id="banner-falla-msg"></span>
           </div>
         </div>
@@ -134,7 +134,7 @@
           <div class="kpi" id="kpi-u">
             <span class="kpi-name" id="lbl-kpi-u-name">u (control PD)</span>
             <strong class="kpi-val" id="val-u">0.00</strong>
-            <span class="kpi-sub">P:<em id="val-up">0.00</em> D:<em id="val-ud">0.00</em> · <em id="val-hz">0</em> Hz</span>
+            <span class="kpi-sub kpi-sub-wrap">P:<em id="val-up">0.00</em> D:<em id="val-ud">0.00</em><br />Buzzer: <em id="val-hz">0</em> Hz</span>
           </div>
           <div class="kpi">
             <span class="kpi-name">θ<sub>d</sub> (perturbación)</span>
@@ -231,7 +231,7 @@
           <!-- GRUPO 3: PARAMETROS DEL LAZO Y PROCESO -->
           <div class="control-group">
             <h3>Parámetros</h3>
-            <label class="slider-row">
+            <label class="slider-row" title="Rango operativo del simulador: 30 a 100 m (escala del lote frente al dominio general X_lím > 5 m y θ_i > 0 m de la Tabla 1)">
               <span>Límite X<sub>lím</sub> [m]</span>
               <input type="range" id="sl-xlim" min="30" max="100" step="1" value="80" />
               <output id="out-xlim">80 m</output>
@@ -263,32 +263,84 @@
             </label>
           </div>
         </div>
+
+        <!-- SELECTOR DE TIPO DE ENTRADA EN REFERENCIA θ_i(t) = X_lim(t) - 5 m -->
+        <div class="control-group input-ref-group">
+          <div class="input-ref-head">
+            <h3>Tipo de entrada en referencia θ<sub>i</sub>(t)</h3>
+            <div class="input-ref-toggles">
+              <div class="speed-group" role="group" aria-label="Tipo de entrada en referencia">
+                <button type="button" class="btn-entrada active" data-entrada="escalon">Escalón</button>
+                <button type="button" class="btn-entrada" data-entrada="rampa">Rampa</button>
+                <button type="button" class="btn-entrada" data-entrada="parabola">Parábola</button>
+              </div>
+              <div class="speed-group" role="group" aria-label="Sentido de desplazamiento del límite">
+                <button type="button" class="btn-sentido active" data-sentido="adentro" title="Achica X_lím hacia la aguada (e < 0: el collar empuja/arrea al animal)">Achicar (−)</button>
+                <button type="button" class="btn-sentido" data-sentido="afuera" title="Agranda X_lím hacia afuera (zona segura)">Agrandar (+)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-ref-body">
+            <!-- Parametro dinamico segun tipo seleccionado -->
+            <div class="input-ref-param" id="pane-ent-escalon">
+              <label class="slider-row slider-compact">
+                <span>Salto de escalón ΔX<sub>lím</sub> [m]</span>
+                <input type="range" id="sl-ent-escalon" min="1" max="40" step="1" value="20" />
+                <output id="out-ent-escalon">20 m</output>
+              </label>
+            </div>
+
+            <div class="input-ref-param hidden" id="pane-ent-rampa">
+              <label class="slider-row slider-compact">
+                <span>Pendiente de rampa a [m/s]</span>
+                <input type="range" id="sl-ent-rampa" min="0.05" max="1.20" step="0.05" value="0.25" />
+                <output id="out-ent-rampa">0.25 m/s</output>
+              </label>
+            </div>
+
+            <div class="input-ref-param hidden" id="pane-ent-parabola">
+              <label class="slider-row slider-compact">
+                <span>Aceleración parabólica a [m/s²]</span>
+                <input type="range" id="sl-ent-parabola" min="0.005" max="0.150" step="0.005" value="0.020" />
+                <output id="out-ent-parabola">0.020 m/s²</output>
+              </label>
+            </div>
+
+            <div class="input-ref-actions">
+              <button type="button" class="btn btn-primary" id="btn-ent-aplicar">Aplicar escalón</button>
+              <button type="button" class="btn btn-ghost" id="btn-ent-unitario" title="Aplica un escalón unitario de 1 m en θ_i">Unitario (1 m)</button>
+              <button type="button" class="btn btn-ghost hidden" id="btn-ent-detener">Detener</button>
+            </div>
+          </div>
+
+          <div class="event-status" id="status-entrada">Escalón listo (salto −20 m) · Tipo 1: e_ss = 0 m ante escalón en θ_i</div>
+          <p class="env-note">Escala operativa del tablero: <strong>X<sub>lím</sub> ∈ [30, 100] m</strong> (θ<sub>i</sub> ∈ [25, 95] m), subconjunto acotado del dominio general de la Tabla 1 (X<sub>lím</sub> &gt; 5 m, θ<sub>i</sub> &gt; 0 m).</p>
+        </div>
       </section>
 
       <!-- PANEL DERECHO CON 4 PESTANAS LIMPIAS -->
       <section class="panel panel-tabs">
         <div class="tabs-header" role="tablist">
-          <button type="button" class="tab-btn active" role="tab" data-tab="umbral">Umbral de falla</button>
+          <button type="button" class="tab-btn active" role="tab" data-tab="umbral">Contención teórica</button>
           <button type="button" class="tab-btn" role="tab" data-tab="estabilidad">Estabilidad (Plano s)</button>
           <button type="button" class="tab-btn" role="tab" data-tab="entorno">Entorno e IoT</button>
           <button type="button" class="tab-btn" role="tab" data-tab="exportar">Exportar y Log</button>
           <span class="eq-badge" id="badge-ess">e<sub>ss,base</sub> = −0.50 m · θ<sub>d,crít</sub> = 1.00 m/s</span>
         </div>
 
-        <!-- TAB 1: UMBRAL DE FALLA -->
+        <!-- TAB 1: ANALISIS TEORICO DE CONTENCION (PURAMENTE INFORMATIVO) -->
         <div class="tab-pane active" id="tab-umbral">
           <div class="failure-eval-cards">
-            <div class="eval-card" id="eval-susto-card">
+            <div class="eval-card eval-card-info" id="eval-susto-card">
               <div class="eval-head">
-                <span>Escenario de susto configurado</span>
-                <strong class="eval-tag" id="eval-susto-tag">Contiene</strong>
+                <span>Análisis teórico 1D · Susto configurado</span>
               </div>
               <p id="eval-susto-desc">—</p>
             </div>
-            <div class="eval-card" id="eval-pert-card">
+            <div class="eval-card eval-card-info" id="eval-pert-card">
               <div class="eval-head">
-                <span>Perturbación θ<sub>d</sub> configurada</span>
-                <strong class="eval-tag" id="eval-pert-tag">Contiene</strong>
+                <span>Análisis teórico 1D · Perturbación θ<sub>d</sub> configurada</span>
               </div>
               <p id="eval-pert-desc">—</p>
             </div>
@@ -296,28 +348,29 @@
 
           <div class="failure-body">
             <div class="failure-map-wrap">
-              <div class="chart-title">Frontera de falla por susto (velocidad vs. duración)</div>
-              <canvas id="canvas-umbral" aria-label="Gráfico de frontera de falla"></canvas>
+              <div class="chart-title">Frontera teórica de contención sonora (velocidad vs. duración)</div>
+              <canvas id="canvas-umbral" aria-label="Curva teórica de contención sonora"></canvas>
             </div>
 
             <div class="failure-tables">
-              <h3>Escenarios de susto</h3>
+              <h3>Referencia 1D — Escenarios de susto</h3>
               <table class="data-table">
                 <thead>
-                  <tr><th>Corrida</th><th>Duración crítica</th><th>Cruce sost.</th><th>Acción</th></tr>
+                  <tr><th>Corrida</th><th>Límite banda (e ≤ −5 m)</th><th>Cruce X<sub>lím</sub></th><th>Acción</th></tr>
                 </thead>
                 <tbody id="tbody-susto"></tbody>
               </table>
 
-              <h3>Perturbación θ<sub>d</sub> (60 s)</h3>
+              <h3>Referencia 1D — Perturbación θ<sub>d</sub> (60 s)</h3>
               <table class="data-table">
                 <thead>
-                  <tr><th>θ<sub>d</sub> total</th><th>e<sub>ss</sub> teórico</th><th>Tiempo falla</th><th>Acción</th></tr>
+                  <tr><th>θ<sub>d</sub> total</th><th>e<sub>ss</sub> teórico</th><th>Cruce X<sub>lím</sub> (1D)</th><th>Acción</th></tr>
                 </thead>
                 <tbody id="tbody-pert"></tbody>
               </table>
             </div>
           </div>
+          <p class="env-note"><strong>Nota analítica:</strong> este panel estima de forma orientativa cuándo un evento supera la banda sonora (e ≤ −5 m). En tiempo real, el collar solo entra en <strong>ESCAPE / FALLA</strong> tras completar 3 pulsos eléctricos sin respuesta.</p>
         </div>
 
         <!-- TAB 2: ESTABILIDAD Y PLANO s (Tablas 3, 4 y 6) -->
@@ -351,78 +404,112 @@
           </div>
         </div>
 
-        <!-- TAB 3: ENTORNO, ENERGIA Y CAPAS IoT -->
+        <!-- TAB 3: ENTORNO, ENERGIA REAL, HARDWARE Y CAPAS IoT -->
         <div class="tab-pane" id="tab-entorno">
           <div class="env-grid">
             <div class="control-group">
-              <h3>Entorno</h3>
+              <h3>Entorno y GNSS (u-blox NEO-6M)</h3>
               <div class="weather-row">
                 <span>Clima:</span>
-                <div class="speed-group">
+                <div class="speed-group" role="group" aria-label="Condición climática">
                   <button type="button" class="btn-weather active" data-clima="soleado">Soleado</button>
                   <button type="button" class="btn-weather" data-clima="nublado">Nublado</button>
                   <button type="button" class="btn-weather" data-clima="lluvia">Lluvia</button>
                 </div>
               </div>
+              <div class="weather-row">
+                <span title="Corrección satelital SBAS del u-blox NEO-6M: reduce la exactitud horizontal CEP de 2,5 m a 2,0 m">SBAS (NEO-6M):</span>
+                <div class="speed-group" role="group" aria-label="Corrección satelital SBAS">
+                  <button type="button" class="btn-sbas active" data-sbas="off">OFF (2,5 m)</button>
+                  <button type="button" class="btn-sbas" data-sbas="on">ON (2,0 m)</button>
+                </div>
+              </div>
               <label class="check-row">
                 <input type="checkbox" id="chk-arboleda" />
-                <span><strong>Arboleda junto al borde</strong> — obstrucción GNSS en copa (Versluijs et al., 2024)</span>
+                <span><strong>Arboleda junto al borde</strong> — obstrucción GNSS en copa (Versluijs et al., 2024; TFI p. 21)</span>
               </label>
               <label class="slider-row slider-compact">
-                <span>Multiplicador CEP arboleda <em class="supuesto-tag">Supuesto del simulador</em></span>
+                <span>Multiplicador CEP arboleda <em class="supuesto-tag">Supuesto</em></span>
                 <input type="range" id="sl-arb-cep" min="1.5" max="5.0" step="0.1" value="3.0" />
                 <output id="out-arb-cep">×3.0</output>
               </label>
               <label class="check-row">
                 <input type="checkbox" id="chk-manada" />
-                <span><strong>Efecto manada sin collar</strong> — 3 bovinos acompañantes atraen y atenúan respuesta al tono</span>
+                <span><strong>Efecto manada sin collar</strong> — 3 bovinos acompañantes atraen y atenúan respuesta al tono (p. 20)</span>
               </label>
               <label class="check-row">
                 <input type="checkbox" id="chk-deg-bat" />
-                <span><strong>Degradación interna por batería baja</strong> — atenúa eficacia del actuador (p. 18)</span>
+                <span><strong>Degradación interna por batería baja</strong> — atenúa eficacia del actuador (p. 21)</span>
               </label>
               <label class="slider-row slider-compact">
-                <span>Umbral degradación batería <em class="supuesto-tag">Supuesto del simulador</em></span>
+                <span>Umbral degradación batería <em class="supuesto-tag">Supuesto</em></span>
                 <input type="range" id="sl-bat-umb" min="10" max="50" step="1" value="25" />
                 <output id="out-bat-umb">25%</output>
               </label>
-              <p class="env-note"><strong>Regla de muestreo T (TFI p. 8):</strong> la conmutación de <strong>T</strong> (1,0 s si e ≥ 0 m / 0,25 s si e &lt; 0 m) obedece exclusivamente a la lógica de proximidad del lazo, nunca a batería ni clima.</p>
+              <p class="env-note"><strong>Regla de muestreo T (TFI pp. 9 y 27):</strong> <strong>T</strong> conmuta exclusivamente por zona del lazo (1,0 s / 1 Hz si e ≥ 0 m; 0,25 s / 4 Hz si e &lt; 0 m), nunca por batería ni clima.</p>
             </div>
 
             <div class="control-group">
-              <h3>Energía e IoT</h3>
+              <h3>Energía real e IoT (Capas 1–6)</h3>
               <div class="battery-block">
                 <div class="battery-head">
-                  <span>Batería Li-ion · Balance en mW <em class="supuesto-tag">Supuesto del simulador</em></span>
-                  <strong id="lbl-bat-pct">100.0%</strong>
+                  <span>Panasonic NCR18650B · 3,6 V nom. (3350 mAh típ. / 3250 mín.)</span>
+                  <strong id="lbl-bat-pct">100.0% · 4.20 V</strong>
                 </div>
                 <div class="battery-bar"><div class="battery-fill" id="bar-bat" style="width:100%"></div></div>
-                <div class="battery-meta" id="lbl-bat-meta">Solar: +190 mW · Consumo: 60 mW · Balance: +130 mW</div>
-                <div class="power-sliders">
+                <div class="battery-meta" id="lbl-bat-meta">Voltaic P124 (1,2 W · 6 V · &gt;22%): +420 mW · Consumo: 64 mW (15 mA) · Balance: +356 mW</div>
+                <div class="battery-breakdown" id="lbl-bat-desglose">NEO-6M: 50 mW · nRF52832: 12 mW · Buzzer: 0 mW · SX1276: 3 mW · LT3750: 0 mW · Autonomía: Autosuficiente</div>
+                <div class="power-controls">
                   <label class="slider-row slider-compact">
-                    <span>Panel solar soleado [mW]</span>
-                    <input type="range" id="sl-solar-mw" min="50" max="350" step="10" value="190" />
-                    <output id="out-solar-mw">190 mW</output>
+                    <span>Captación solar en campo (% de 1,2 W P124)</span>
+                    <input type="range" id="sl-solar-pct" min="10" max="100" step="5" value="35" />
+                    <output id="out-solar-pct">35% (420 mW)</output>
                   </label>
-                  <label class="slider-row slider-compact">
-                    <span>Consumo MCU + GNSS 4 Hz [mW]</span>
-                    <input type="range" id="sl-cons-mw" min="40" max="250" step="4" value="128" />
-                    <output id="out-cons-mw">128 mW</output>
+                  <label class="check-row check-compact">
+                    <input type="checkbox" id="chk-acel-bat" />
+                    <span>Acelerar descarga (1 s = 1 h demo)</span>
                   </label>
                 </div>
               </div>
 
               <div class="iot-box">
                 <div class="iot-row">
-                  <span class="iot-tag ot">OT · Capas 1–3 (Collar local)</span>
-                  <strong id="lbl-iot-ot">Tiempo real · T = 1.00 s (solo por zona del lazo) · PD + α-β</strong>
+                  <span class="iot-tag ot">OT · Capas 1 y 3 (Edge en collar · nRF52832)</span>
+                  <strong id="lbl-iot-ot">Cortex-M4F 64 MHz (3,3 V) · T=1,00 s · PD + α-β · LT3750: IDLE (CHARGE=0, DONE=0)</strong>
                 </div>
                 <div class="iot-row">
-                  <span class="iot-tag it">IT · Capas 4–6 (Nube / App)</span>
-                  <strong id="lbl-iot-it">Diferido (8,1–9,4 min) · Próx. sync en 525 s · Buffer: 0 paq.</strong>
+                  <span class="iot-tag it">IT · Capas 2 y 4–6 (Semtech SX1276 LoRa → Gateway)</span>
+                  <strong id="lbl-iot-it">168 dB (+20 dBm TX / −148 dBm / 9,9 mA RX) · Diferido 8,1–9,4 min · Próx. sync: 525 s · Buffer: 0 paq.</strong>
                 </div>
-                <p class="env-note">La latencia a la nube (Harland et al., 2025) es exclusiva de telemetría diferida; no modifica <strong>T</strong> ni el lazo local. Ante <strong>ESCAPE</strong> se envía alerta push inmediata.</p>
+                <p class="env-note">El enlace LoRa al servidor (Harland et al., 2025; TFI pp. 30 y 37–38) opera fuera del lazo de tiempo real; ante <strong>ESCAPE</strong> dispara alerta inmediata.</p>
               </div>
+            </div>
+          </div>
+
+          <div class="hw-strip" aria-label="Especificaciones de hardware del collar">
+            <div class="hw-chip">
+              <strong>GNSS · u-blox NEO-6M</strong>
+              <span>2,5 m CEP (2,0 m SBAS) · σ<sub>v</sub>=0,1 m/s · 1/4 Hz (máx. 5 Hz) · 2,7–3,6 V · −40 a 85 °C</span>
+            </div>
+            <div class="hw-chip">
+              <strong>MCU · Nordic nRF52832</strong>
+              <span>ARM Cortex-M4F 64 MHz · 3,3 V reg. (1,7–3,6 V) · Filtro α-β, e(k) y PD Edge</span>
+            </div>
+            <div class="hw-chip">
+              <strong>Buzzer · Same Sky CPT-1495CI-300</strong>
+              <span>Piezo IP67 · PWM 1–4 kHz (f<sub>res</sub> 4,25 kHz) · 10 V<sub>p-p</sub> · 84 dB @ 10 cm</span>
+            </div>
+            <div class="hw-chip">
+              <strong>Pulso · Analog Devices LT3750</strong>
+              <span>Flyback 3–24 V · Pines CHARGE/DONE · ≤0,2 J · ≥1,5 kV (Nofence / IEC 60335-2-76)</span>
+            </div>
+            <div class="hw-chip">
+              <strong>Energía · NCR18650B + Voltaic P124</strong>
+              <span>Li-ion 3,6 V (3350/3250 mAh) · Panel IPX7 1,2 W @ 6 V (&gt;22%) · −40 a 85 °C</span>
+            </div>
+            <div class="hw-chip">
+              <strong>Radio · Semtech SX1276 LoRa</strong>
+              <span>Enlace 168 dB · +20 dBm TX · −148 dBm sens. · 9,9 mA RX · Sync 8,1–9,4 min</span>
             </div>
           </div>
         </div>
@@ -431,16 +518,17 @@
         <div class="tab-pane" id="tab-exportar">
           <div class="export-bar">
             <button type="button" class="btn btn-primary" id="btn-exp-csv">Exportar CSV</button>
-            <button type="button" class="btn btn-accent-green" id="btn-exp-reporte">6 señales (PNG)</button>
+            <button type="button" class="btn btn-accent-green" id="btn-exp-reporte">6 señales (PNG HD)</button>
             <button type="button" class="btn" id="btn-exp-potrero">Potrero (PNG)</button>
             <button type="button" class="btn" id="btn-exp-umbral">Umbral (PNG)</button>
+            <button type="button" class="btn" id="btn-exp-splane">Plano s (PNG)</button>
             <button type="button" class="btn" id="btn-exp-log-txt">Log TXT</button>
             <button type="button" class="btn" id="btn-exp-log-json">Log JSON</button>
             <span class="export-meta" id="lbl-export-meta">Muestras grabadas: 0</span>
           </div>
 
           <div class="log-box">
-            <div class="chart-title">Bitácora de eventos (Capa 4)</div>
+            <div class="chart-title">Bitácora de eventos (Capa 4 — Data Accumulation)</div>
             <div class="log-scroll" id="log-eventos"></div>
           </div>
         </div>

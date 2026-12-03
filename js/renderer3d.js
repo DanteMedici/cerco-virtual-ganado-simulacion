@@ -792,8 +792,11 @@
       ctx.textAlign = "center";
 
       const pPast = this.isoScreen(sim.pasto[0] - 12, sim.pasto[1] + 18, 12);
+      const pastLbl = sim.pertActiva() ? "Pastura (θ_d ACTIVA)" : "Pastura exterior";
+      const halfPastW = ctx.measureText(pastLbl).width * 0.5 + 8;
+      const pxPast = Math.max(halfPastW, Math.min(W - halfPastW, pPast.x));
       ctx.fillStyle = sim.pertActiva() ? "#145229" : "#2D5E3C";
-      ctx.fillText(sim.pertActiva() ? "Pastura (θ_d ACTIVA)" : "Pastura exterior", pPast.x, pPast.y);
+      ctx.fillText(pastLbl, pxPast, pPast.y);
 
       const pAg = this.isoScreen(0, -15, 0);
       ctx.fillStyle = "#195F8F";
@@ -864,9 +867,19 @@
 
       // Etiqueta compacta del limite virtual + estado de realimentacion GNSS
       ctx.font = "500 10px 'IBM Plex Mono', monospace";
-      ctx.fillStyle = "rgba(45, 58, 49, 0.85)";
+      const geoTxt = "Geovalla GPS: X_lím=" + L.toFixed(1) + " m · θ_i=" + sim.theta_i.toFixed(1) + " m";
+      const geoW = ctx.measureText(geoTxt).width + 12;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.86)";
+      ctx.strokeStyle = "rgba(180, 192, 182, 0.8)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(6, H - 22, geoW, 17, 3);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#243028";
       ctx.textAlign = "left";
-      ctx.fillText("Geovalla GPS: X_lím=" + L.toFixed(0) + " m · θ_i=" + sim.theta_i.toFixed(0) + " m", 10, H - 10);
+      ctx.textBaseline = "middle";
+      ctx.fillText(geoTxt, 12, H - 13.5);
 
       ctx.textAlign = "right";
       ctx.fillStyle = sim.lazo_abierto ? "#6E7873" : "#165A8A";

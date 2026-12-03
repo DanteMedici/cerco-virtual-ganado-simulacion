@@ -327,8 +327,8 @@
 
       const pts = analysis.curva_susto.filter((p) => p.dur_crit !== null);
 
-      // Fondo: zona de falla (rojo suave) arriba, zona contenida (verde suave) debajo
-      ctx.fillStyle = "rgba(201, 54, 43, 0.11)";
+      // Fondo: zona que supera la banda sonora (ambar suave) arriba, zona contenida (verde suave) debajo
+      ctx.fillStyle = "rgba(217, 130, 24, 0.11)";
       ctx.fillRect(pad.l, pad.t, pw, ph);
 
       if (pts.length >= 2) {
@@ -342,7 +342,7 @@
         ctx.fillStyle = "rgba(47, 125, 74, 0.15)";
         ctx.fill();
 
-        // Linea de umbral critico
+        // Linea de limite teorico de la banda sonora (e = -5 m)
         ctx.beginPath();
         for (let i = 0; i < pts.length; i++) {
           const px = xOf(pts[i].v);
@@ -350,7 +350,7 @@
           if (i === 0) ctx.moveTo(px, py);
           else ctx.lineTo(px, py);
         }
-        ctx.strokeStyle = "#C9362B";
+        ctx.strokeStyle = "#C26D0E";
         ctx.lineWidth = 2.2;
         ctx.stroke();
       }
@@ -367,11 +367,11 @@
         ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, pad.t + ph); ctx.stroke();
       }
 
-      // Etiquetas de regiones
+      // Etiquetas de regiones (teoricas, sin marcar falla antes de 3 pulsos)
       ctx.font = "600 10.5px 'IBM Plex Sans', system-ui, sans-serif";
-      ctx.fillStyle = "#9B251D";
+      ctx.fillStyle = "#8A4F08";
       ctx.textAlign = "right";
-      ctx.fillText("REGIÓN DE FALLA (e ≤ −5 m)", pad.l + pw - 8, pad.t + 16);
+      ctx.fillText("SUPERA BANDA SONORA (e ≤ −5 m)", pad.l + pw - 8, pad.t + 16);
       ctx.fillStyle = "#22613A";
       ctx.textAlign = "left";
       ctx.fillText("CONTIENE EN BANDA", pad.l + 8, pad.t + ph - 10);
@@ -405,16 +405,16 @@
       // Punto actual de los sliders (susto_vel, susto_dur)
       const cx = xOf(Math.max(vMin, Math.min(vMax, sim.susto_vel)));
       const cy = yOf(Math.max(dMin, Math.min(dMax, sim.susto_dur)));
-      const fallaActual = analysis.evalSusto.falla;
+      const superaActual = analysis.evalSusto.supera_banda;
 
       ctx.beginPath();
       ctx.arc(cx, cy, 7.5, 0, Math.PI * 2);
-      ctx.fillStyle = fallaActual ? "rgba(201, 54, 43, 0.25)" : "rgba(47, 125, 74, 0.25)";
+      ctx.fillStyle = superaActual ? "rgba(217, 130, 24, 0.25)" : "rgba(47, 125, 74, 0.25)";
       ctx.fill();
 
       ctx.beginPath();
       ctx.arc(cx, cy, 4.8, 0, Math.PI * 2);
-      ctx.fillStyle = fallaActual ? "#C9362B" : "#2F7D4A";
+      ctx.fillStyle = superaActual ? "#D98218" : "#2F7D4A";
       ctx.strokeStyle = "#FFFFFF";
       ctx.lineWidth = 1.6;
       ctx.fill();

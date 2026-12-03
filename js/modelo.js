@@ -23,30 +23,134 @@
   "use strict";
 
   const PARAMS = {
-    CEP_GPS: 2.5,         // m      DATO exactitud horizontal GNSS NEO-6M (u-blox, 2011)
-    SIGMA_VEL_GPS: 0.1,   // m/s    DATO exactitud velocidad NEO-6M
+    CEP_GPS: 2.5,         // m      DATO exactitud horizontal GNSS u-blox NEO-6M sin SBAS (u-blox, 2011)
+    CEP_GPS_SBAS: 2.0,    // m      DATO exactitud horizontal GNSS u-blox NEO-6M con SBAS activo (u-blox, 2011)
+    SIGMA_VEL_GPS: 0.1,   // m/s    DATO exactitud velocidad u-blox NEO-6M (u-blox, 2011)
     V_PASTOREO: 0.10,     // m/s    DATO velocidad de pastoreo (Anderson et al., 2010)
     V_MAX: 1.00,          // m/s    DATO velocidad de caminata (Anderson et al., 2010)
-    T_NORMAL: 1.0,        // s      DISENO muestreo fuera de banda (1 Hz)
-    T_CERCA: 0.25,        // s      DISENO muestreo en banda (4 Hz)
+    T_NORMAL: 1.0,        // s      DISENO muestreo en zona segura (1 Hz, e >= 0 m)
+    T_CERCA: 0.25,        // s      DISENO muestreo en banda de advertencia (4 Hz <= 5 Hz max NEO-6M, e < 0 m)
     BANDA: 5.0,           // m      DISENO ancho de banda de advertencia sonora
     TAU: 2.0,             // s      SUPUESTO constante de tiempo del animal
     K_BASE: 1.00,         // m/s    SUPUESTO ganancia nominal del animal
-    K_P0: 1.0 / 5.0,      // 1/m    DISENO (0,2)
-    K_D0: 0.5,            // s/m    DISENO (0,5)
-    F_MIN: 1000.0,        // Hz     frecuencia minima del buzzer
-    F_MAX: 4000.0,        // Hz     frecuencia maxima del buzzer
-    E_PULSO: 0.2,         // J      energia maxima del pulso (<= 0,2 J)
-    T_AUDIO_MAX: 3.0,     // s      tono maximo antes de habilitar pulso
-    REFRACTARIO: 2.0,     // s      tiempo minimo entre pulsos (Nofence)
-    MAX_PULSOS: 3,        // -      pulsos antes de modo ESCAPE (Nofence)
-    ALFA: 0.3,            // -      ganancia filtro alfa-beta
+    K_P0: 1.0 / 5.0,      // 1/m    DISENO (0,2 m^-1)
+    K_D0: 0.5,            // s/m    DISENO (0,5 s/m)
+    F_MIN: 1000.0,        // Hz     DISENO frecuencia minima PWM buzzer (Same Sky CPT-1495CI-300)
+    F_MAX: 4000.0,        // Hz     DISENO frecuencia maxima PWM buzzer (Same Sky CPT-1495CI-300)
+    E_PULSO: 0.2,         // J      DISENO energia maxima del pulso (<= 0,2 J; Nofence / IEC 60335-2-76)
+    T_AUDIO_MAX: 3.0,     // s      DISENO tono maximo antes de habilitar pulso
+    REFRACTARIO: 2.0,     // s      DATO espera minima entre pulsos (Nofence AS, 2023c)
+    MAX_PULSOS: 3,        // -      DATO pulsos antes de modo ESCAPE (Nofence AS, 2023c)
+    ALFA: 0.3,            // -      DISENO ganancia filtro alfa-beta en MCU
     PERT_EXTRA_0: 0.15,   // m/s    perturbacion adicional del escenario base
     DT: 0.05,             // s      paso fijo de integracion
     VENTANA: 120.0,       // s      ventana temporal visible en graficos
     MEDIA: 100.0,         // m      semilado del lote
-    IOT_SYNC_S: 525.0     // s      latencia media de subida a la nube (8,75 min; rango 8,1-9,4 min)
+    IOT_SYNC_S: 525.0     // s      DATO intervalo medio subida servidor (8,75 min; rango 8,1-9,4 min, Harland et al., 2025)
   };
+
+  // Especificaciones tecnicas de hojas de datos del stack real del collar (TFI pp. 8-13 y 37-38)
+  const HARDWARE = {
+    gnss: {
+      modelo: "u-blox NEO-6M",
+      banda: "L1 1575,42 MHz",
+      cep_m: 2.5,
+      cep_sbas_m: 2.0,
+      sigma_vel_ms: 0.1,
+      f_segura_hz: 1,
+      f_banda_hz: 4,
+      f_max_hz: 5,
+      v_min: 2.7,
+      v_nom: 3.3,
+      v_max: 3.6,
+      temp_min_c: -40,
+      temp_max_c: 85,
+      i_1hz_ma: 15.0,     // modo ahorro / 1 Hz (~50 mW @ 3,3 V)
+      i_4hz_ma: 45.0      // seguimiento continuo 4 Hz (~148,5 mW @ 3,3 V)
+    },
+    mcu: {
+      modelo: "Nordic nRF52832",
+      arch: "ARM Cortex-M4F @ 64 MHz",
+      v_min: 1.7,
+      v_nom: 3.3,
+      v_max: 3.6,
+      i_edge_ma: 3.5      // promedio activo/sleep Edge Computing (~11,6 mW @ 3,3 V)
+    },
+    buzzer: {
+      modelo: "Same Sky CPT-1495CI-300",
+      proteccion: "IP67",
+      pwm_min_hz: 1000,
+      pwm_max_hz: 4000,
+      f_res_hz: 4250,
+      v_pp: 10,
+      spl_db: 84,
+      spl_dist_cm: 10,
+      p_max_mw: 55.0
+    },
+    pulso: {
+      modelo: "Analog Devices LT3750",
+      topologia: "Flyback cargador de capacitor",
+      v_in_min: 3.0,
+      v_in_max: 24.0,
+      e_max_j: 0.2,
+      v_electrodos_kv: 1.5,
+      eficiencia: 0.75,
+      criterio: "Nofence AS / IEC 60335-2-76"
+    },
+    bateria: {
+      modelo: "Panasonic NCR18650B",
+      quimica: "Li-ion",
+      v_nom: 3.6,
+      v_max: 4.2,
+      v_min: 3.0,
+      cap_tip_mah: 3350,
+      cap_min_mah: 3250,
+      wh_tip: 12.06,
+      wh_min: 11.70
+    },
+    panel: {
+      modelo: "Voltaic Systems P124",
+      tipo: "Monocristalino exterior IPX7",
+      p_max_w: 1.2,
+      p_max_mw: 1200.0,
+      v_nom: 6.0,
+      eficiencia_pct: 22,
+      temp_min_c: -40,
+      temp_max_c: 85
+    },
+    lora: {
+      modelo: "Semtech SX1276",
+      presupuesto_db: 168,
+      tx_dbm: 20,
+      sens_dbm: -148,
+      i_rx_ma: 9.9,       // 9,9 mA RX (~32,7 mW @ 3,3 V)
+      i_tx_ma: 120.0,     // +20 dBm TX en rafagas cortas
+      intervalo_txt: "8,1–9,4 min"
+    },
+    sistema: {
+      temp_op_min_c: -10,
+      temp_op_max_c: 50,
+      riel_v: 3.3
+    }
+  };
+
+  // Curva caracteristica aproximada V_OC(SoC) de la celda Panasonic NCR18650B (3,0 V a 4,2 V; 3,6 V nom.)
+  function tensionNCR18650B(socPct) {
+    const pts = [
+      [0, 3.00], [5, 3.22], [10, 3.35], [20, 3.47], [35, 3.56],
+      [50, 3.64], [65, 3.74], [80, 3.90], [90, 4.04], [100, 4.20]
+    ];
+    const s = clip(socPct, 0, 100);
+    for (let i = 1; i < pts.length; i++) {
+      if (s <= pts[i][0]) {
+        const [x0, y0] = pts[i - 1];
+        const [x1, y1] = pts[i];
+        const t = (s - x0) / Math.max(1e-6, x1 - x0);
+        return y0 + t * (y1 - y0);
+      }
+    }
+    return 4.20;
+  }
 
   const MAX_HIST = Math.round(PARAMS.VENTANA / PARAMS.DT) + 40;
   const MAX_SESSION = 36000; // hasta 30 min de telemetria grabada para CSV/reporte
@@ -124,8 +228,8 @@
     escenario_tfi: {
       id: "escenario_tfi",
       nombre: "Escenario completo TFI (Fig. 6)",
-      descripcion: "x₀=70 m · 200–260 s pasto θ_d=0,25 m/s · 330 s susto 1 m/s×5 s · 380 s X_lím 80→60 m.",
-      duracion_total: 460,
+      descripcion: "x₀=70 m · 200–260 s pasto θ_d=0,25 m/s · 330 s susto 1 m/s×5 s · 380 s X_lím 80→60 m (520 s).",
+      duracion_total: 520,
       eventos: [
         { t: 200.0, etiqueta: "Perturbación pasto θ_d = 0,25 m/s", accion: (s) => { s.pert_amp = 0.15; s.pert_fija = true; } },
         { t: 260.0, etiqueta: "Fin perturbación pasto (θ_d = 0,10 m/s)", accion: (s) => { s.pert_fija = false; s.pert_restante = 0; } },
@@ -157,6 +261,7 @@
 
       // Parametros configurables del lazo (nombres exactos del documento)
       this.X_lim = 80.0;
+      this.sbas_activo = false;          // u-blox NEO-6M: 2,5 m CEP sin SBAS / 2,0 m CEP con SBAS
       this.cep = PARAMS.CEP_GPS;
       this.K_p = PARAMS.K_P0;
       this.K_d = PARAMS.K_D0;
@@ -173,16 +278,30 @@
       this.susto_vel = PARAMS.V_MAX;
       this.susto_dur = 5.0;
 
-      // Entorno fisico (por defecto: condiciones ideales del informe)
-      // Valores de arboleda, balance energetico y umbral de bateria son SUPUESTOS DEL SIMULADOR
+      // Configuracion del tipo de entrada en referencia theta_i(t) = X_lim(t) - 5 m
+      // Soporta: "escalon" (salto instantaneo), "rampa" (velocidad constante a), "parabola" (aceleracion constante a)
+      this.entrada = {
+        tipo: "escalon",
+        sentido: "adentro",      // "adentro" (achica X_lim hacia 30 m -> e<0) | "afuera" (agranda hacia 100 m)
+        escalon_delta: 20.0,     // m
+        rampa_vel: 0.25,         // m/s
+        parabola_acel: 0.02,     // m/s^2
+        activa: false,
+        t0: 0.0,
+        x0: 80.0,
+        x_min: 30.0,
+        x_max: 100.0
+      };
+
+      // Entorno fisico y subsistema energetico real (Panasonic NCR18650B + Voltaic Systems P124)
       this.clima = "soleado";            // "soleado" | "nublado" | "lluvia"
-      this.arboleda_activa = false;      // obstruccion GNSS por arbolado (p. 8, 18)
+      this.arboleda_activa = false;      // obstruccion GNSS por arbolado (TFI pp. 9, 14, 21)
       this.arboleda = { x: 76.0, y: -4.0, r: 22.0, factor_cep: 3.0 };
-      this.manada_activa = false;        // efecto manada sin collar (p. 9, 18, 32)
-      this.degradacion_bat = false;      // caida de eficacia del actuador con bateria baja (p. 18)
-      this.bat_umbral_deg = 25.0;        // % supuesto del simulador: umbral de degradacion por bateria
-      this.solar_max_mw = 190.0;         // mW supuesto del simulador: potencia solar nominal (soleado)
-      this.consumo_gnss4_mw = 128.0;     // mW supuesto del simulador: consumo MCU + GNSS a 4 Hz
+      this.manada_activa = false;        // efecto manada sin collar (TFI pp. 9, 20, 41)
+      this.degradacion_bat = false;      // caida de eficacia del actuador con bateria baja (TFI p. 21)
+      this.bat_umbral_deg = 25.0;        // % umbral de degradacion por bateria baja
+      this.captacion_solar_pct = 35.0;   // % captacion efectiva en campo sobre 1,2 W pico del Voltaic P124
+      this.acelerar_bat_demo = false;    // escala demo opcional (1 s = 1 h) para ensayar bateria baja
 
       this.reset();
     }
@@ -239,13 +358,37 @@
       this.pert_fija = false;
       this.pert_restante = 0.0;
       this.susto_restante = 0.0;
+      this.entrada.activa = false;
+      this.entrada.t0 = 0.0;
+      this.entrada.x0 = this.X_lim;
 
-      // Entorno en vivo (CEP efectivo, bateria/panel solar, manada)
+      // Estado de etapa elevadora Analog Devices LT3750 (pines digitales CHARGE y DONE comandados por nRF52832)
+      this.lt3750 = {
+        charge: false,
+        done: false,
+        estado: "IDLE",
+        v_cap_kv: 0.0,
+        energia_ult_j: 0.0
+      };
+      this._t_pulso_carga_vis = 0.0;
+
+      // Entorno en vivo (CEP efectivo, bateria Panasonic NCR18650B + panel Voltaic P124, manada)
       this.en_arboleda = false;
       this.cep_efectivo = this.cep;
+      this.bat_cap_mah = HARDWARE.bateria.cap_tip_mah; // 3350 mAh tipica (3250 mAh minima)
+      this.bat_mah = this.bat_cap_mah;
       this.bateria_pct = 100.0;
+      this.v_bat = tensionNCR18650B(this.bateria_pct);
       this.solar_mw = this.potenciaSolar();
-      this.consumo_mw = 45.0;
+      this.solar_ma = this.solar_mw / this.v_bat;
+      this.consumo_gnss_mw = HARDWARE.gnss.i_1hz_ma * HARDWARE.sistema.riel_v;
+      this.consumo_mcu_mw = HARDWARE.mcu.i_edge_ma * HARDWARE.sistema.riel_v;
+      this.consumo_buzzer_mw = 0.0;
+      this.consumo_lora_mw = 2.5;
+      this.consumo_pulso_mw = 0.0;
+      this.consumo_mw = this.consumo_gnss_mw + this.consumo_mcu_mw + this.consumo_lora_mw;
+      this.consumo_ma = this.consumo_mw / this.v_bat;
+      this.autonomia_h = Infinity;
       this.manada = [
         { x: 64.0, y: 24.0, vx: 0.08, vy: 0.01, phase: 0.0 },
         { x: 68.0, y: 14.0, vx: 0.10, vy: -0.01, phase: 2.1 },
@@ -266,14 +409,16 @@
       this.guion = null;
       this.zonas_eventos = []; // para sombrear en el reporte PNG
 
-      // Capa IoT (Capas 4-6: observacion diferida sin alterar el lazo local)
+      // Capa IoT (Capas 2 y 4-6: Semtech SX1276 LoRa diferido, fuera del lazo de tiempo real)
       this.iot = {
         intervalo_s: PARAMS.IOT_SYNC_S, // 8,75 min (rango 8,1-9,4 min, Harland et al., 2025)
         t_prox_sync: PARAMS.IOT_SYNC_S,
         t_ult_sync: 0.0,
         paquetes_buffer: 0,
         paquetes_enviados: 0,
-        ultima_alerta_push: null
+        ultima_alerta_push: null,
+        estado_radio: "SLEEP/RX (9,9 mA)",
+        tx_burst_restante: 0.0
       };
       this._t_ult_paquete = 0.0;
 
@@ -318,6 +463,8 @@
         T: new RingSeries(MAX_SESSION),
         cep_ef: new RingSeries(MAX_SESSION),
         bat: new RingSeries(MAX_SESSION),
+        v_bat: new RingSeries(MAX_SESSION),
+        bat_mah: new RingSeries(MAX_SESSION),
         falla: new RingSeries(MAX_SESSION)
       };
     }
@@ -339,10 +486,21 @@
       }
     }
 
+    // Potencia electrica entregada por el panel Voltaic Systems P124 (1,2 W @ 6 V, >22%)
+    // modulada por el factor de captacion efectiva en campo (orientacion/cuello) y el clima.
     potenciaSolar() {
-      if (this.clima === "soleado") return this.solar_max_mw;
-      if (this.clima === "nublado") return this.solar_max_mw * 0.20;
-      return this.solar_max_mw * 0.04; // lluvia
+      const pBaseCampo = HARDWARE.panel.p_max_mw * (clip(this.captacion_solar_pct, 5, 100) / 100.0);
+      if (this.clima === "soleado") return pBaseCampo;
+      if (this.clima === "nublado") return pBaseCampo * 0.18;
+      return pBaseCampo * 0.04; // lluvia
+    }
+
+    setSBAS(activo) {
+      this.sbas_activo = !!activo;
+      this.cep = this.sbas_activo ? PARAMS.CEP_GPS_SBAS : PARAMS.CEP_GPS;
+      this.cep_efectivo = this.en_arboleda
+        ? this.cep * this.arboleda.factor_cep
+        : this.cep;
     }
 
     ubicar(x, y) {
@@ -362,6 +520,7 @@
     aplicarPreset(presetId) {
       // Restaurar defaults ideales antes de aplicar el preset
       this.X_lim = 80.0;
+      this.sbas_activo = false;
       this.cep = PARAMS.CEP_GPS;
       this.K_p = PARAMS.K_P0;
       this.K_d = PARAMS.K_D0;
@@ -377,6 +536,7 @@
       this.arboleda_activa = false;
       this.manada_activa = false;
       this.degradacion_bat = false;
+      this.acelerar_bat_demo = false;
 
       if (presetId === "escenario_tfi") {
         this.reset(3);
@@ -433,6 +593,78 @@
       this.pert_fija = false;
       this.pert_restante = 0.0;
       this.registrarEvento("PERTURBACION", "Perturbación extra θ_d detenida");
+    }
+
+    setTipoEntrada(tipo) {
+      if (tipo !== "escalon" && tipo !== "rampa" && tipo !== "parabola") return;
+      if (this.entrada.tipo !== tipo) {
+        this.entrada.activa = false;
+        this.entrada.tipo = tipo;
+      }
+    }
+
+    aplicarEntrada() {
+      const sgn = this.entrada.sentido === "adentro" ? -1.0 : 1.0;
+      const dirTxt = sgn < 0 ? "hacia adentro" : "hacia afuera";
+      if (this.entrada.tipo === "escalon") {
+        this.entrada.activa = false;
+        const xAnt = this.X_lim;
+        this.X_lim = clip(this.X_lim + sgn * this.entrada.escalon_delta, this.entrada.x_min, this.entrada.x_max);
+        this.theta_i = this.X_lim - PARAMS.BANDA;
+        this.zonas_eventos.push({ a: this.t, b: this.t + 1.5, label: "Escalón X_lím " + xAnt.toFixed(0) + "→" + this.X_lim.toFixed(0) });
+        this.registrarEvento(
+          "REFERENCIA",
+          "Entrada escalón (" + dirTxt + "): X_lím " + xAnt.toFixed(1) + " → " + this.X_lim.toFixed(1) + " m (θ_i=" + this.theta_i.toFixed(1) + " m)"
+        );
+        return;
+      }
+      this.entrada.t0 = this.t;
+      this.entrada.x0 = this.X_lim;
+      this.entrada.activa = true;
+      if (this.entrada.tipo === "rampa") {
+        this.registrarEvento(
+          "REFERENCIA",
+          "Entrada rampa iniciada (" + dirTxt + ", a=" + this.entrada.rampa_vel.toFixed(2) + " m/s desde X_lím=" + this.X_lim.toFixed(1) + " m)"
+        );
+      } else {
+        this.registrarEvento(
+          "REFERENCIA",
+          "Entrada parábola iniciada (" + dirTxt + ", a=" + this.entrada.parabola_acel.toFixed(3) + " m/s² desde X_lím=" + this.X_lim.toFixed(1) + " m)"
+        );
+      }
+    }
+
+    detenerEntrada() {
+      if (!this.entrada.activa) return;
+      this.entrada.activa = false;
+      this.registrarEvento(
+        "REFERENCIA",
+        "Entrada " + this.entrada.tipo + " detenida en X_lím=" + this.X_lim.toFixed(1) + " m (θ_i=" + this.theta_i.toFixed(1) + " m)"
+      );
+    }
+
+    actualizarEntradaReferencia() {
+      if (!this.entrada.activa) return;
+      const dtE = Math.max(0.0, this.t - this.entrada.t0);
+      const sgn = this.entrada.sentido === "adentro" ? -1.0 : 1.0;
+      let xNuevo = this.entrada.x0;
+      if (this.entrada.tipo === "rampa") {
+        xNuevo = this.entrada.x0 + sgn * this.entrada.rampa_vel * dtE;
+      } else if (this.entrada.tipo === "parabola") {
+        xNuevo = this.entrada.x0 + sgn * 0.5 * this.entrada.parabola_acel * dtE * dtE;
+      }
+      if (xNuevo <= this.entrada.x_min || xNuevo >= this.entrada.x_max) {
+        this.X_lim = clip(xNuevo, this.entrada.x_min, this.entrada.x_max);
+        this.theta_i = this.X_lim - PARAMS.BANDA;
+        this.entrada.activa = false;
+        this.registrarEvento(
+          "REFERENCIA",
+          "Entrada " + this.entrada.tipo + " alcanzó límite del lote (X_lím=" + this.X_lim.toFixed(1) + " m)"
+        );
+      } else {
+        this.X_lim = xNuevo;
+        this.theta_i = this.X_lim - PARAMS.BANDA;
+      }
     }
 
     dispararSusto(duracion, velocidad) {
@@ -507,6 +739,10 @@
         this.u_P = 0.0;
         this.u_D = 0.0;
         this.t_audio_max = 0.0;
+        this.lt3750.charge = false;
+        this.lt3750.done = false;
+        this.lt3750.v_cap_kv = 0.0;
+        this.lt3750.estado = "OFF (lazo abierto)";
         this.estado = "Lazo abierto (sin realimentación)";
         return;
       }
@@ -524,6 +760,10 @@
         this.u = 0.0;
         this.u_P = 0.0;
         this.u_D = 0.0;
+        this.lt3750.charge = false;
+        this.lt3750.done = false;
+        this.lt3750.v_cap_kv = 0.0;
+        this.lt3750.estado = "SUSPENDIDO (ESCAPE)";
         this.estado = "ESCAPE (estímulos off, alerta)";
         return;
       }
@@ -555,6 +795,10 @@
         this.u_P = 0.0;
         this.u_D = 0.0;
         this.t_audio_max = 0.0;
+        this.lt3750.charge = false;
+        this.lt3750.done = false;
+        this.lt3750.v_cap_kv = 0.0;
+        this.lt3750.estado = "IDLE";
         this.estado = "Zona segura";
         return;
       }
@@ -566,8 +810,16 @@
 
       if (this.u <= -1.0 && fuera_conf && dedt < 0) {
         this.t_audio_max += this.T;
+        this.lt3750.charge = true;
+        this.lt3750.done = this.t_audio_max >= PARAMS.T_AUDIO_MAX;
+        this.lt3750.v_cap_kv = HARDWARE.pulso.v_electrodos_kv * clip(this.t_audio_max / PARAMS.T_AUDIO_MAX, 0, 1);
+        this.lt3750.estado = this.lt3750.done ? "DONE (listo ≥1,5 kV)" : "CHARGE (cargando cap.)";
       } else {
         this.t_audio_max = 0.0;
+        this.lt3750.charge = false;
+        this.lt3750.done = false;
+        this.lt3750.v_cap_kv = 0.0;
+        this.lt3750.estado = this.pulso_activo > 0 ? "REFRACTARIO (2 s)" : "IDLE";
       }
 
       if (this.t_audio_max >= PARAMS.T_AUDIO_MAX && (this.t - this.t_ult_pulso) >= PARAMS.REFRACTARIO) {
@@ -575,10 +827,16 @@
         this.total_pulsos += 1;
         this.t_ult_pulso = this.t;
         this.pulso_activo = 3.0;
+        this._t_pulso_carga_vis = 1.0;
         this.t_audio_max = 0.0;
         this.pulso_emitido = true;
+        this.lt3750.charge = false;
+        this.lt3750.done = true;
+        this.lt3750.v_cap_kv = HARDWARE.pulso.v_electrodos_kv;
+        this.lt3750.energia_ult_j = HARDWARE.pulso.e_max_j;
+        this.lt3750.estado = "DONE → DESCARGA (≤0,2 J · ≥1,5 kV)";
         this.estado = "PULSO " + this.pulsos + "/" + PARAMS.MAX_PULSOS;
-        this.registrarEvento("PULSO", "Emitido PULSO " + this.pulsos + "/" + PARAMS.MAX_PULSOS + " (≤0,2 J) en θ_o=" + this.theta_o.toFixed(1) + " m");
+        this.registrarEvento("PULSO", "LT3750 DONE → PULSO " + this.pulsos + "/" + PARAMS.MAX_PULSOS + " (≤0,2 J, ≥1,5 kV) en θ_o=" + this.theta_o.toFixed(1) + " m");
         if (this.pulsos >= PARAMS.MAX_PULSOS) {
           this.escape = true;
           this.total_alertas += 1;
@@ -586,9 +844,15 @@
           this.u_P = 0.0;
           this.u_D = 0.0;
           this.pulso_activo = 0.0;
+          this.lt3750.charge = false;
+          this.lt3750.done = false;
+          this.lt3750.v_cap_kv = 0.0;
+          this.lt3750.estado = "SUSPENDIDO (ESCAPE)";
           this.estado = "ESCAPE (estímulos off, alerta)";
           this.iot.ultima_alerta_push = this.t;
-          this.registrarEvento("ESCAPE", "3 pulsos sin retorno → modo ESCAPE, estímulos OFF y alerta push al productor");
+          this.iot.tx_burst_restante = 2.5;
+          this.iot.estado_radio = "TX ALERTA ESCAPE (+20 dBm)";
+          this.registrarEvento("ESCAPE", "3 pulsos sin retorno → modo ESCAPE, estímulos OFF y alerta LoRa SX1276 al gateway");
         }
       }
     }
@@ -610,23 +874,72 @@
       }
     }
 
-    // Balance energetico (supuesto del simulador; NO modifica el periodo de muestreo T)
+    // Balance energetico basado en hojas de datos: Panasonic NCR18650B (3,6 V nom., 3350 mAh tip. / 3250 mAh min.)
+    // + Voltaic Systems P124 (1,2 W, 6 V, >22%) + consumos reales a 3,3 V regulados.
+    // Regla estricta del TFI (p. 9): NUNCA modifica el periodo de muestreo T.
     actualizarEnergia(DT) {
+      const V_RIEL = HARDWARE.sistema.riel_v; // 3,3 V regulados
       this.solar_mw = this.potenciaSolar();
-      const base4Hz = Math.max(20.0, this.consumo_gnss4_mw);
-      const base1Hz = base4Hz * 0.47; // menor consumo cuando T = 1 s (1 Hz) en zona segura
-      const gnss_mcu_mw = this.T <= 0.3 ? base4Hz : base1Hz;
-      const buzzer_mw = this.u < 0 ? 55.0 * Math.abs(this.u) : 0.0;
-      const pulso_mw = this.pulso_emitido ? 200.0 : 0.0;
-      this.consumo_mw = gnss_mcu_mw + buzzer_mw + pulso_mw;
 
-      // Escala de demostracion acelerada para observar la tendencia energetica en minutos
-      const delta_pct = ((this.solar_mw - this.consumo_mw) * 0.00018) * DT;
-      this.bateria_pct = clip(this.bateria_pct + delta_pct, 5.0, 100.0);
+      // Consumos por subsistema segun hojas de datos
+      const iGnss = this.T <= 0.3 ? HARDWARE.gnss.i_4hz_ma : HARDWARE.gnss.i_1hz_ma;
+      this.consumo_gnss_mw = iGnss * V_RIEL;
+      this.consumo_mcu_mw = HARDWARE.mcu.i_edge_ma * V_RIEL;
+      this.consumo_buzzer_mw = this.u < 0 ? HARDWARE.buzzer.p_max_mw * Math.abs(this.u) : 0.0;
+
+      // Semtech SX1276 LoRa: TX +20 dBm (120 mA) solo en rafagas de envio; RX 9,9 mA en escucha ciclica
+      if (this.iot.tx_burst_restante > 0) {
+        this.consumo_lora_mw = HARDWARE.lora.i_tx_ma * V_RIEL;
+      } else {
+        // Ventana de escucha ciclica RX (~8% duty sobre 9,9 mA @ 3,3 V => ~2,6 mW promedio)
+        this.consumo_lora_mw = HARDWARE.lora.i_rx_ma * V_RIEL * 0.08;
+      }
+
+      // Analog Devices LT3750: carga flyback <= 0,2 J / 0,75 eficiencia (~267 mW durante ventana de 1 s)
+      if (this._t_pulso_carga_vis > 0) {
+        this.consumo_pulso_mw = (HARDWARE.pulso.e_max_j / HARDWARE.pulso.eficiencia) * 1000.0;
+        this._t_pulso_carga_vis = Math.max(0.0, this._t_pulso_carga_vis - DT);
+      } else if (this.lt3750.charge) {
+        this.consumo_pulso_mw = 85.0; // carga previa del capacitor en zona de pulso
+      } else {
+        this.consumo_pulso_mw = 0.0;
+      }
+
+      this.consumo_mw =
+        this.consumo_gnss_mw +
+        this.consumo_mcu_mw +
+        this.consumo_buzzer_mw +
+        this.consumo_lora_mw +
+        this.consumo_pulso_mw;
+
+      this.v_bat = tensionNCR18650B(this.bateria_pct);
+      this.solar_ma = this.solar_mw / Math.max(this.v_bat, 3.0);
+      this.consumo_ma = this.consumo_mw / Math.max(this.v_bat, 3.0);
+
+      // Integracion en mAh: fisica real (1x) o escala demo opcional (3600x: 1 s sim = 1 h de autonomia)
+      const factorTiempo = this.acelerar_bat_demo ? 3600.0 : 1.0;
+      const delta_mah = ((this.solar_mw - this.consumo_mw) / Math.max(this.v_bat, 3.0)) * ((DT * factorTiempo) / 3600.0);
+      this.bat_mah = clip(this.bat_mah + delta_mah, 0.0, this.bat_cap_mah);
+      this.bateria_pct = (this.bat_mah / this.bat_cap_mah) * 100.0;
+      this.v_bat = tensionNCR18650B(this.bateria_pct);
+
+      const deficit_mw = this.consumo_mw - this.solar_mw;
+      if (deficit_mw > 0.5) {
+        const whRestante = (this.bat_mah * HARDWARE.bateria.v_nom) / 1000.0;
+        this.autonomia_h = (whRestante * 1000.0) / deficit_mw;
+      } else {
+        this.autonomia_h = Infinity;
+      }
     }
 
-    // Telemetria IoT diferida (Capas 4-6; NO interviene en el lazo de control)
-    actualizarIoT() {
+    // Telemetria IoT diferida via Semtech SX1276 LoRa (Capas 2 y 4-6; NO interviene en el lazo de control)
+    actualizarIoT(DT) {
+      if (this.iot.tx_burst_restante > 0) {
+        this.iot.tx_burst_restante = Math.max(0.0, this.iot.tx_burst_restante - (DT || PARAMS.DT));
+        if (this.iot.tx_burst_restante <= 0) {
+          this.iot.estado_radio = "SLEEP/RX (9,9 mA)";
+        }
+      }
       if (this.t - this._t_ult_paquete >= 5.0) {
         this._t_ult_paquete = this.t;
         this.iot.paquetes_buffer += 1;
@@ -636,7 +949,9 @@
         this.iot.paquetes_buffer = 0;
         this.iot.t_ult_sync = this.t;
         this.iot.t_prox_sync = this.t + this.iot.intervalo_s;
-        this.registrarEvento("IOT_SYNC", "Sincronización diferida con servidor (Capas 4–6, Δt≈8,8 min)");
+        this.iot.tx_burst_restante = 2.0;
+        this.iot.estado_radio = "TX LoRa (+20 dBm)";
+        this.registrarEvento("IOT_SYNC", "SX1276 LoRa → Gateway: sincronización diferida (168 dB, Δt≈8,8 min)");
       }
     }
 
@@ -652,6 +967,9 @@
           this.registrarEvento("GUION", ev.etiqueta);
         }
       }
+
+      // Actualizar referencia dinamica si hay rampa o parabola activa en theta_i(t)
+      this.actualizarEntradaReferencia();
 
       if (this.t >= this.t_muestra - 1e-9) {
         this.medir();
@@ -729,7 +1047,7 @@
       this.t += DT;
 
       this.actualizarEnergia(DT);
-      this.actualizarIoT();
+      this.actualizarIoT(DT);
 
       const [d2, n2] = this.distancia_borde(this.p);
       this.d_borde = d2;
@@ -754,12 +1072,13 @@
         this.excursion_max = 0.0;
       }
 
+      // Condicion de FALLA / ESCAPE fiel a Tabla 7 del TFI:
+      // - e <= -5 m es ZONA DE PULSO mientras el lazo sigue aplicando pulsos (1/3, 2/3, 3/3).
+      // - FALLA / ESCAPE ocurre UNICAMENTE en tiempo real al completar los 3 pulsos electricos
+      //   sin respuesta/retorno (this.escape === true), suspendiendo estimulos y enviando alerta.
       if (this.escape) {
         this.falla_activa = true;
-        this.falla_motivo = "ESCAPE: 3 pulsos sin retorno (pérdida de contención)";
-      } else if (this.lazo_abierto && fuera_limite) {
-        this.falla_activa = true;
-        this.falla_motivo = "Lazo abierto: cruce de X_lím sin realimentación (error inadmisible)";
+        this.falla_motivo = "ESCAPE / FALLA: 3 pulsos sin respuesta (estímulos suspendidos, alerta LoRa)";
       } else {
         this.falla_activa = false;
         this.falla_motivo = "";
@@ -769,15 +1088,15 @@
         this.total_fallas += 1;
         this.registrarEvento("FALLA", this.falla_motivo);
       } else if (!this.falla_activa && this._en_falla_prev) {
-        this.registrarEvento("CONTENCION", "Animal retornó dentro de X_lím (θ_o=" + this.theta_o.toFixed(1) + " m)");
+        this.registrarEvento("CONTENCION", "Animal reingresó >1 m dentro del potrero (θ_o=" + this.theta_o.toFixed(1) + " m)");
       }
       this._en_falla_prev = this.falla_activa;
 
-      if (this.falla_activa || this.escape) {
+      if (this.escape) {
         this.franja = "falla";
-      } else if (fuera_limite || this.e <= -PARAMS.BANDA || this.pulso_activo > 0) {
+      } else if (!this.lazo_abierto && (this.e <= -PARAMS.BANDA || this.pulso_activo > 0 || this.pulsos > 0)) {
         this.franja = "pulso";
-      } else if (this.e < 0 || this.e_real < 0) {
+      } else if (!this.lazo_abierto && (this.e < 0 || this.e_real < 0)) {
         this.franja = "banda";
       } else {
         this.franja = "segura";
@@ -821,6 +1140,8 @@
       this.sesion.T.push(this.T);
       this.sesion.cep_ef.push(this.cep_efectivo);
       this.sesion.bat.push(this.bateria_pct);
+      this.sesion.v_bat.push(this.v_bat);
+      this.sesion.bat_mah.push(this.bat_mah);
       this.sesion.falla.push(this.falla_activa ? 1.0 : 0.0);
 
       this.pulso_emitido = false;
@@ -1043,6 +1364,7 @@
 
     return {
       cruza_limite: t_cruce !== null,
+      supera_banda: t_cruce !== null,
       t_cruce,
       t_retorno,
       tiempo_fuera,
@@ -1050,8 +1372,7 @@
       excursion_max: Math.max(0.0, x_max - X_lim),
       e_min: theta_i - x_max,
       pulsos,
-      escape,
-      falla: t_cruce !== null
+      escape
     };
   }
 
@@ -1153,8 +1474,10 @@
 
   global.CercoApp = global.CercoApp || {};
   global.CercoApp.PARAMS = PARAMS;
+  global.CercoApp.HARDWARE = HARDWARE;
   global.CercoApp.PRESETS = PRESETS;
   global.CercoApp.MAX_HIST = MAX_HIST;
+  global.CercoApp.tensionNCR18650B = tensionNCR18650B;
   global.CercoApp.CercoVirtual = CercoVirtual;
   global.CercoApp.simularEscenario1D = simularEscenario1D;
   global.CercoApp.analizarUmbralFalla = analizarUmbralFalla;
