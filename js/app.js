@@ -71,6 +71,7 @@
     valXlimKpi: document.getElementById("val-xlim-kpi"),
     valThetaO: document.getElementById("val-theta-o"),
     valDborde: document.getElementById("val-dborde"),
+    badgePosBorde: document.getElementById("badge-pos-borde"),
     valF: document.getElementById("val-f"),
     valCepKpi: document.getElementById("val-cep-kpi"),
     kpiF: document.getElementById("kpi-f"),
@@ -326,7 +327,20 @@
     el.valThetaI.textContent = sim.theta_i.toFixed(1) + " m";
     el.valXlimKpi.textContent = sim.X_lim.toFixed(1);
     el.valThetaO.textContent = sim.theta_o.toFixed(2) + " m";
-    el.valDborde.textContent = signed(sim.d_borde, 1);
+    const distBorde = Math.abs(sim.d_borde);
+    if (distBorde < 0.05) {
+      el.valDborde.textContent = "0.0";
+      el.badgePosBorde.dataset.pos = "borde";
+      el.badgePosBorde.textContent = "En borde";
+    } else if (sim.d_borde > 0) {
+      el.valDborde.textContent = distBorde.toFixed(1);
+      el.badgePosBorde.dataset.pos = "afuera";
+      el.badgePosBorde.textContent = "Afuera";
+    } else {
+      el.valDborde.textContent = distBorde.toFixed(1);
+      el.badgePosBorde.dataset.pos = "adentro";
+      el.badgePosBorde.textContent = "Adentro";
+    }
     el.valF.textContent = sim.f.toFixed(2) + " m";
     el.valCepKpi.textContent = sim.cep_efectivo.toFixed(1);
 

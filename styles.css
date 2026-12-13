@@ -333,6 +333,51 @@ html, body {
 .kpi-val { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
 .kpi-sub { font-family: var(--font-mono); font-size: 0.67rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kpi-sub-wrap { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.22; }
+.kpi-sub-borde {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.kpi-pos-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: #ECEFE9;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+.kpi-pos-badge::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+  flex-shrink: 0;
+}
+.kpi-pos-badge[data-pos="borde"] {
+  border-color: #E7BA78;
+  background: var(--warn-soft);
+  color: #8A4F08;
+}
+.kpi-pos-badge[data-pos="borde"]::before {
+  background: var(--warn);
+}
+.kpi-pos-badge[data-pos="afuera"] {
+  border-color: #EBA9A4;
+  background: var(--danger-soft);
+  color: #8E1E16;
+}
+.kpi-pos-badge[data-pos="afuera"]::before {
+  background: var(--danger);
+}
 .kpi-sub em { font-style: normal; font-weight: 500; color: var(--ink); }
 .kpi[data-franja="banda"] { border-color: #E7BA78; background: var(--warn-soft); }
 .kpi[data-franja="pulso"], .kpi[data-franja="falla"] { border-color: #E7A19B; background: var(--danger-soft); }
