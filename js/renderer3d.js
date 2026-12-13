@@ -867,7 +867,7 @@
 
       // Etiqueta compacta del limite virtual + estado de realimentacion GNSS
       ctx.font = "500 10px 'IBM Plex Mono', monospace";
-      const geoTxt = "Geovalla GPS: X_lím=" + L.toFixed(1) + " m · θ_i=" + sim.theta_i.toFixed(1) + " m";
+      const geoTxt = "Límite virtual GNSS: X_lím=" + L.toFixed(1) + " m · θ_i=" + sim.theta_i.toFixed(1) + " m";
       const geoW = ctx.measureText(geoTxt).width + 12;
       ctx.fillStyle = "rgba(255, 255, 255, 0.86)";
       ctx.strokeStyle = "rgba(180, 192, 182, 0.8)";

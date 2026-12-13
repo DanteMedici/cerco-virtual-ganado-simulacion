@@ -366,7 +366,7 @@
       this.lt3750 = {
         charge: false,
         done: false,
-        estado: "IDLE",
+        estado: "En espera",
         v_cap_kv: 0.0,
         energia_ult_j: 0.0
       };
@@ -417,7 +417,7 @@
         paquetes_buffer: 0,
         paquetes_enviados: 0,
         ultima_alerta_push: null,
-        estado_radio: "SLEEP/RX (9,9 mA)",
+        estado_radio: "Reposo / RX (9,9 mA)",
         tx_burst_restante: 0.0
       };
       this._t_ult_paquete = 0.0;
@@ -742,7 +742,7 @@
         this.lt3750.charge = false;
         this.lt3750.done = false;
         this.lt3750.v_cap_kv = 0.0;
-        this.lt3750.estado = "OFF (lazo abierto)";
+        this.lt3750.estado = "Apagado (lazo abierto)";
         this.estado = "Lazo abierto (sin realimentación)";
         return;
       }
@@ -763,7 +763,7 @@
         this.lt3750.charge = false;
         this.lt3750.done = false;
         this.lt3750.v_cap_kv = 0.0;
-        this.lt3750.estado = "SUSPENDIDO (ESCAPE)";
+        this.lt3750.estado = "Suspendido (ESCAPE)";
         this.estado = "ESCAPE (estímulos off, alerta)";
         return;
       }
@@ -798,7 +798,7 @@
         this.lt3750.charge = false;
         this.lt3750.done = false;
         this.lt3750.v_cap_kv = 0.0;
-        this.lt3750.estado = "IDLE";
+        this.lt3750.estado = "En espera";
         this.estado = "Zona segura";
         return;
       }
@@ -813,13 +813,13 @@
         this.lt3750.charge = true;
         this.lt3750.done = this.t_audio_max >= PARAMS.T_AUDIO_MAX;
         this.lt3750.v_cap_kv = HARDWARE.pulso.v_electrodos_kv * clip(this.t_audio_max / PARAMS.T_AUDIO_MAX, 0, 1);
-        this.lt3750.estado = this.lt3750.done ? "DONE (listo ≥1,5 kV)" : "CHARGE (cargando cap.)";
+        this.lt3750.estado = this.lt3750.done ? "Listo (≥1,5 kV)" : "Cargando capacitor";
       } else {
         this.t_audio_max = 0.0;
         this.lt3750.charge = false;
         this.lt3750.done = false;
         this.lt3750.v_cap_kv = 0.0;
-        this.lt3750.estado = this.pulso_activo > 0 ? "REFRACTARIO (2 s)" : "IDLE";
+        this.lt3750.estado = this.pulso_activo > 0 ? "Refractario (2 s)" : "En espera";
       }
 
       if (this.t_audio_max >= PARAMS.T_AUDIO_MAX && (this.t - this.t_ult_pulso) >= PARAMS.REFRACTARIO) {
@@ -834,7 +834,7 @@
         this.lt3750.done = true;
         this.lt3750.v_cap_kv = HARDWARE.pulso.v_electrodos_kv;
         this.lt3750.energia_ult_j = HARDWARE.pulso.e_max_j;
-        this.lt3750.estado = "DONE → DESCARGA (≤0,2 J · ≥1,5 kV)";
+        this.lt3750.estado = "Descarga (≤0,2 J · ≥1,5 kV)";
         this.estado = "PULSO " + this.pulsos + "/" + PARAMS.MAX_PULSOS;
         this.registrarEvento("PULSO", "LT3750 DONE → PULSO " + this.pulsos + "/" + PARAMS.MAX_PULSOS + " (≤0,2 J, ≥1,5 kV) en θ_o=" + this.theta_o.toFixed(1) + " m");
         if (this.pulsos >= PARAMS.MAX_PULSOS) {
@@ -847,7 +847,7 @@
           this.lt3750.charge = false;
           this.lt3750.done = false;
           this.lt3750.v_cap_kv = 0.0;
-          this.lt3750.estado = "SUSPENDIDO (ESCAPE)";
+          this.lt3750.estado = "Suspendido (ESCAPE)";
           this.estado = "ESCAPE (estímulos off, alerta)";
           this.iot.ultima_alerta_push = this.t;
           this.iot.tx_burst_restante = 2.5;
@@ -937,7 +937,7 @@
       if (this.iot.tx_burst_restante > 0) {
         this.iot.tx_burst_restante = Math.max(0.0, this.iot.tx_burst_restante - (DT || PARAMS.DT));
         if (this.iot.tx_burst_restante <= 0) {
-          this.iot.estado_radio = "SLEEP/RX (9,9 mA)";
+          this.iot.estado_radio = "Reposo / RX (9,9 mA)";
         }
       }
       if (this.t - this._t_ult_paquete >= 5.0) {

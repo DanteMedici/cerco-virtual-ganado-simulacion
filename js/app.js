@@ -234,7 +234,7 @@
     if (es.supera_banda) {
       el.evalSustoDesc.textContent =
         sim.susto_vel.toFixed(2) + " m/s × " + sim.susto_dur.toFixed(1) + " s supera la banda sonora (e ≤ −5 m) en t≈" +
-        es.t_cruce.toFixed(2) + " s (excursión est. +" + es.excursion_max.toFixed(2) + " m). Límite de banda: " + critTxt + ".";
+        es.t_cruce.toFixed(2) + " s (sobrepaso est. +" + es.excursion_max.toFixed(2) + " m). Límite de banda: " + critTxt + ".";
     } else {
       el.evalSustoDesc.textContent =
         sim.susto_vel.toFixed(2) + " m/s × " + sim.susto_dur.toFixed(1) + " s permanece dentro de la banda (e_mín≈" +
@@ -291,7 +291,7 @@
     el.stPolosP.textContent = formatPolos(ps.polos);
     el.stPolosPd.textContent = formatPolos(pd.polos);
     el.stZetaP.textContent = ps.zeta.toFixed(3);
-    el.stZetaPd.textContent = pd.zeta.toFixed(3) + (pd.subamortiguado ? " (osc.)" : " (sobream.)");
+    el.stZetaPd.textContent = pd.zeta.toFixed(3) + (pd.subamortiguado ? " (subamort.)" : " (sobreamort.)");
     el.stMpP.textContent = ps.mp.toFixed(2) + " %";
     el.stMpPd.textContent = pd.mp.toFixed(2) + " %";
     el.stTsP.textContent = isFinite(ps.ts_aprox) ? ps.ts_aprox.toFixed(1) + " s" : "∞";
@@ -301,7 +301,7 @@
     el.lblKpCrit.textContent =
       "T=1 s: K_p,crít ≈ " + estabilidad.kpCrit1s.toFixed(2) + " m⁻¹ (margen " + estabilidad.margen1s.toFixed(1) + "×) · " +
       "T=0,25 s: K_p,crít ≈ " + estabilidad.kpCrit025s.toFixed(2) + " m⁻¹" +
-      (estabilidad.alertaRetardo ? " ⚠ Cerca del umbral de retardo (conducta todo-o-nada)" : "");
+      (estabilidad.alertaRetardo ? " ⚠ Cerca del umbral de retardo (respuesta todo-o-nada)" : "");
 
     if (tabActiva === "umbral") failureMap.render(sim, analisis);
     if (tabActiva === "estabilidad") sPlane.render(estabilidad);
@@ -365,8 +365,15 @@
       (sim.manada_activa ? " · Manada ON" : "") +
       " · NEO-6M CEP=" + sim.cep_efectivo.toFixed(1) + " m · Bat " + sim.bateria_pct.toFixed(0) + "% (" + sim.v_bat.toFixed(2) + " V)";
 
+    const actTxt = sim.lazo_abierto
+      ? "Desconectada (lazo abierto)"
+      : (sim.escape
+        ? "Estímulos suspendidos"
+        : (sim.pulso_activo > 0
+          ? "Pulso eléctrico (" + sim.pulsos + "/" + PARAMS.MAX_PULSOS + ")"
+          : (sim.f_tono > 0 ? "Buzzer " + Math.round(sim.f_tono) + " Hz" : "Sin estímulo · Buzzer 0 Hz")));
     el.lblEstimulo.textContent =
-      "Estado: " + sim.estado + " · Buzzer " + Math.round(sim.f_tono) + " Hz" +
+      "Actuación: " + actTxt +
       (sim.susto_restante > 0 ? " · SUSTO " + sim.susto_restante.toFixed(1) + " s" : "");
 
     // Progreso de guion TFI si esta activo
@@ -434,21 +441,21 @@
     const kv = Math.max(sim.K * sim.K_p, 1e-4);
     if (ent.tipo === "escalon") {
       el.statusEntrada.textContent =
-        "Escalón listo (ΔX_lím = " + sgnTxt + ent.escalon_delta.toFixed(0) + " m) · Tipo 1: e_ss = 0 m ante escalón en θ_i";
+        "Escalón listo (ΔX_lím = " + sgnTxt + ent.escalon_delta.toFixed(0) + " m) · Sistema Tipo 1: e_ss = 0 m ante escalón en θ_i";
     } else if (ent.tipo === "rampa") {
       const essRampa = ent.rampa_vel / kv;
       el.statusEntrada.textContent = ent.activa
         ? "RAMPA ACTIVA (" + sgnTxt + ent.rampa_vel.toFixed(2) + " m/s) · X_lím=" + sim.X_lim.toFixed(1) + " m → θ_i=" + sim.theta_i.toFixed(1) + " m · e_ss teo=" + essRampa.toFixed(2) + " m"
-        : "Rampa lista (" + sgnTxt + ent.rampa_vel.toFixed(2) + " m/s) · Tipo 1: e_ss = a/K_v = " + essRampa.toFixed(2) + " m";
+        : "Rampa lista (" + sgnTxt + ent.rampa_vel.toFixed(2) + " m/s) · Sistema Tipo 1: e_ss = a/K_v = " + essRampa.toFixed(2) + " m";
     } else {
       el.statusEntrada.textContent = ent.activa
-        ? "PARÁBOLA ACTIVA (" + sgnTxt + ent.parabola_acel.toFixed(3) + " m/s²) · X_lím=" + sim.X_lim.toFixed(1) + " m → θ_i=" + sim.theta_i.toFixed(1) + " m · Tipo 1: e_ss → ∞"
-        : "Parábola lista (" + sgnTxt + ent.parabola_acel.toFixed(3) + " m/s²) · Tipo 1 (K_a = 0): e_ss → ∞";
+        ? "PARÁBOLA ACTIVA (" + sgnTxt + ent.parabola_acel.toFixed(3) + " m/s²) · X_lím=" + sim.X_lim.toFixed(1) + " m → θ_i=" + sim.theta_i.toFixed(1) + " m · Sistema Tipo 1: e_ss → ∞"
+        : "Parábola lista (" + sgnTxt + ent.parabola_acel.toFixed(3) + " m/s²) · Sistema Tipo 1 (K_a = 0): e_ss → ∞";
     }
 
     // Estados de perturbacion y susto
     if (sim.pert_fija) {
-      el.statusPert.textContent = "ACTIVA FIJA: θ_d = " + (sim.theta_d_base + sim.pert_amp).toFixed(2) + " m/s";
+      el.statusPert.textContent = "ACTIVA CONTINUA: θ_d = " + (sim.theta_d_base + sim.pert_amp).toFixed(2) + " m/s";
     } else if (sim.pert_restante > 0) {
       el.statusPert.textContent =
         "ACTIVA (" + sim.pert_restante.toFixed(1) + " s rest.): θ_d = " + (sim.theta_d_base + sim.pert_amp).toFixed(2) + " m/s";
@@ -461,10 +468,10 @@
         "CORRIDA ACTIVA: " + sim.susto_vel.toFixed(2) + " m/s · restan " + sim.susto_restante.toFixed(1) + " s";
     } else {
       el.statusSusto.textContent =
-        "Listo: " + sim.susto_vel.toFixed(2) + " m/s × " + sim.susto_dur.toFixed(1) + " s (ignora collar en pánico)";
+        "Listo: " + sim.susto_vel.toFixed(2) + " m/s × " + sim.susto_dur.toFixed(1) + " s (en pánico ignora estímulos)";
     }
 
-    ctrl.btnPertToggle.textContent = sim.pert_fija ? "Fija: ON" : "Fija: OFF";
+    ctrl.btnPertToggle.textContent = sim.pert_fija ? "Continua: ON" : "Continua: OFF";
     ctrl.btnPertToggle.classList.toggle("btn-on", sim.pert_fija);
 
     // Estado visual Lazo Cerrado vs Lazo Abierto
@@ -493,7 +500,7 @@
       : "Autosuficiente";
     el.lblBatMeta.textContent =
       "P124 (1,2 W @ 6 V): +" + sim.solar_mw.toFixed(0) + " mW · Consumo (3,3 V): " + sim.consumo_mw.toFixed(0) +
-      " mW (" + sim.consumo_ma.toFixed(0) + " mA) · Bal: " + (bal >= 0 ? "+" : "") + bal.toFixed(0) + " mW";
+      " mW (" + sim.consumo_ma.toFixed(0) + " mA) · Balance: " + (bal >= 0 ? "+" : "") + bal.toFixed(0) + " mW";
     el.lblBatDesglose.textContent =
       "NEO-6M: " + sim.consumo_gnss_mw.toFixed(0) + " mW · nRF52832: " + sim.consumo_mcu_mw.toFixed(0) +
       " mW · CPT-1495CI: " + sim.consumo_buzzer_mw.toFixed(0) + " mW · SX1276: " + sim.consumo_lora_mw.toFixed(0) +
@@ -504,13 +511,12 @@
       (sim.lazo_abierto
         ? "Lazo abierto (u=0)"
         : "nRF52832 64 MHz · T=" + sim.T.toFixed(2) + " s (" + hzGnss + ") · PD + α-β") +
-      " · LT3750: " + sim.lt3750.estado +
-      " (CHG=" + (sim.lt3750.charge ? "1" : "0") + ", DONE=" + (sim.lt3750.done ? "1" : "0") + ")";
+      " · LT3750: " + sim.lt3750.estado;
     const faltaSync = Math.max(0, sim.iot.t_prox_sync - sim.t);
     el.lblIotIt.textContent =
       "SX1276 168 dB (+20 dBm / −148 dBm) · " + sim.iot.estado_radio +
-      " · Próx. sync: " + faltaSync.toFixed(0) + " s · Buf: " + sim.iot.paquetes_buffer +
-      " · Env: " + sim.iot.paquetes_enviados +
+      " · Próx. envío: " + faltaSync.toFixed(0) + " s · Buffer: " + sim.iot.paquetes_buffer +
+      " · Enviados: " + sim.iot.paquetes_enviados +
       (sim.iot.ultima_alerta_push !== null ? " · Alerta ESCAPE t=" + sim.iot.ultima_alerta_push.toFixed(0) + "s" : "");
 
     // Exportar meta y bitacora (Tab 4)
@@ -725,7 +731,7 @@
 
   ctrl.btnPertToggle.addEventListener("click", () => {
     sim.pert_fija = !sim.pert_fija;
-    sim.registrarEvento("PERTURBACION", sim.pert_fija ? "Perturbación fija ON (+Δθ_d)" : "Perturbación fija OFF");
+    sim.registrarEvento("PERTURBACION", sim.pert_fija ? "Perturbación continua ON (+Δθ_d)" : "Perturbación continua OFF");
     actualizarLecturas();
     marcarSucio();
   });
@@ -838,7 +844,7 @@
 
   ctrl.chkAcelBat.addEventListener("change", () => {
     sim.acelerar_bat_demo = ctrl.chkAcelBat.checked;
-    sim.registrarEvento("ENERGIA", sim.acelerar_bat_demo ? "Escala de batería demo activada (1 s = 1 h)" : "Escala de batería en tiempo físico real (1×)");
+    sim.registrarEvento("ENERGIA", sim.acelerar_bat_demo ? "Escala de batería acelerada activada (1 s = 1 h simulada)" : "Escala de batería en tiempo físico real (1×)");
     actualizarLecturas();
   });
 

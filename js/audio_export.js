@@ -535,7 +535,7 @@
 
       ctx.font = "700 18px 'IBM Plex Sans', sans-serif";
       ctx.fillStyle = "#8A4F08"; ctx.textAlign = "right";
-      ctx.fillText("SUPERA BANDA SONORA (e ≤ −5 m · estimación 1D)", pad.l + pw - 20, pad.t + 36);
+      ctx.fillText("SUPERA BANDA SONORA (e ≤ −5 m · estimación teórica)", pad.l + pw - 20, pad.t + 36);
       ctx.fillStyle = "#22613A"; ctx.textAlign = "left";
       ctx.fillText("CONTIENE DENTRO DE LA BANDA", pad.l + 20, pad.t + ph - 22);
 
